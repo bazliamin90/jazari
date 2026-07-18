@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waqaf di Akhir Kalimah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment: #F2E9D8;
+    --parchment-deep: #E8DBC0;
+    --ink: #211C14;
+    --ink-soft: #4A4034;
+    --teal-deep: #0D3B36;
+    --teal: #17564C;
+    --teal-pale: #DCE7E1;
+    --gold: #A8823C;
+    --gold-light: #D4B76A;
+    --maroon: #7A2430;
+    --maroon-pale: #F0DCDC;
+    --shadow: rgba(20, 15, 5, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--parchment);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(168,130,60,0.06), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(23,86,76,0.06), transparent 40%);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    line-height: 1.7;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position: relative;
+    padding: 1.7rem 1.5rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--teal-deep), var(--teal) 130%);
+    color: var(--parchment);
+    overflow: hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg, rgba(212,183,106,0.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:.68rem;
+    color: var(--gold-light);
+    margin-bottom: .55rem;
+  }
+  .arabic-title{
+    font-family:'Amiri', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    direction: rtl;
+    margin: 0 0 .3rem;
+    color:#fff;
+  }
+  .latin-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: var(--parchment);
+    letter-spacing:.02em;
+    margin:0;
+  }
+  .subline{
+    max-width: 560px;
+    margin: .8rem auto 0;
+    font-size: .85rem;
+    color: rgba(242,233,216,0.78);
+  }
+
+  /* ===== Nav ===== */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(168,130,60,0.4);
+  }
+  .nav-inner{
+    max-width: 920px; margin:0 auto;
+    display:flex; gap: .25rem;
+    overflow-x:auto;
+    padding: .3rem .5rem;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .nav-inner::-webkit-scrollbar{ display:none; }
+  .nav-btn{
+    font-family:'Jost', sans-serif;
+    font-size:.78rem;
+    letter-spacing:.05em;
+    white-space:nowrap;
+    background:none; border:none; cursor:pointer;
+    color: var(--ink-soft);
+    padding: .8rem .9rem;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-btn:hover{ color: var(--teal-deep); }
+  .nav-btn.active{
+    color: var(--maroon);
+    border-bottom-color: var(--maroon);
+    font-weight: 600;
+  }
+
+  main{ max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+  section.panel{ display:none; }
+  section.panel.active{ display:block; animation: fadein .35s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  h2.section-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin: 0 0 .3rem;
+    display:flex; align-items:baseline; gap:.6rem;
+  }
+  h2.section-title .ar{
+    font-family:'Amiri', serif;
+    font-size:1.3rem;
+    color: var(--gold);
+    direction: rtl;
+  }
+  .section-intro{ color: var(--ink-soft); margin: 0 0 2rem; font-size: .95rem; }
+
+  h3.sub-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin: 2.2rem 0 .6rem;
+  }
+
+  /* ===== Verse (bait) cards ===== */
+  .bait{
+    position: relative;
+    margin: 0 0 1.6rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+    background: #fbf6ea;
+    border: 1px solid rgba(168,130,60,0.35);
+  }
+  .bait-number{
+    font-family:'Jost', sans-serif;
+    font-size:.7rem;
+    letter-spacing:.15em;
+    color: var(--gold);
+    text-transform:uppercase;
+    margin-bottom:.5rem;
+  }
+  .bait-arabic{
+    font-family:'Amiri', serif;
+    direction: rtl;
+    text-align: center;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    color: var(--ink);
+    line-height: 2.1;
+    margin-bottom: 1rem;
+  }
+  .bait-translation{
+    font-size: .93rem;
+    color: var(--ink-soft);
+    border-top: 1px dashed rgba(168,130,60,0.5);
+    padding-top: .9rem;
+  }
+
+  /* ===== Example boxes (word / phrase) ===== */
+  .example-box{
+    position:relative;
+    margin: 1rem 0 1.5rem;
+    padding: 1.1rem 1.4rem;
+    background: var(--teal-pale);
+    border-inline-start: 4px solid var(--teal);
+  }
+  .example-arabic{
+    font-family:'Amiri', serif;
+    direction: rtl;
+    text-align:center;
+    font-size: clamp(1.15rem, 3vw, 1.4rem);
+    color: var(--teal-deep);
+  }
+  .example-caption{
+    font-family:'Jost', sans-serif;
+    font-size:.72rem;
+    letter-spacing:.05em;
+    color: var(--teal);
+    text-transform:uppercase;
+    margin-top:.6rem;
+    text-align:center;
+  }
+
+  /* ===== Definition rows ===== */
+  .def-grid{
+    display:grid; grid-template-columns: 130px 1fr;
+    gap:.4rem 1rem;
+    margin: 1.2rem 0 1.8rem;
+    font-size:.95rem;
+  }
+  .def-label{
+    font-family:'Jost', sans-serif;
+    font-size:.75rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color: var(--gold);
+    padding-top:.15rem;
+  }
+
+  /* ===== Type cards (accordion) ===== */
+  .type-card{
+    border: 1px solid rgba(168,130,60,0.4);
+    margin-bottom: .9rem;
+    background: #fbf6ea;
+    overflow:hidden;
+  }
+  .type-head{
+    display:flex; align-items:center; gap:.9rem;
+    width:100%; text-align:left;
+    background:none; border:none; cursor:pointer;
+    padding: 1rem 1.3rem;
+    font-family:'Lora', serif;
+    color: var(--ink);
+  }
+  .type-num{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700; font-size:1.5rem;
+    color: var(--gold);
+    min-width: 2ch;
+  }
+  .type-name-wrap{ flex:1; }
+  .type-name-latin{ font-weight:600; font-size:1.05rem; }
+  .type-name-arabic{ font-family:'Amiri', serif; direction:rtl; color: var(--ink-soft); font-size:.95rem; }
+  .type-chevron{
+    font-family:'Jost', sans-serif;
+    color: var(--teal);
+    transition: transform .25s;
+    font-size: 1rem;
+  }
+  .type-card.open .type-chevron{ transform: rotate(45deg); }
+  .type-body{
+    max-height:0; overflow:hidden;
+    transition: max-height .35s ease;
+    padding: 0 1.3rem;
+  }
+  .type-card.open .type-body{ padding-bottom: 1.3rem; }
+  .type-body-inner{ font-size:.93rem; color: var(--ink-soft); }
+  .type-body-inner p{ margin: 0 0 .8rem; }
+  .type-body-inner strong{ color: var(--ink); }
+  .hukum-tag{
+    display:inline-block;
+    font-family:'Jost', sans-serif;
+    font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;
+    background: var(--teal-pale); color: var(--teal-deep);
+    padding: .2rem .6rem; margin-bottom:.7rem;
+  }
+  .type-card[data-type="Ishmam"] .hukum-tag{ background: var(--maroon-pale); color: var(--maroon); }
+
+  /* ===== word grid (keadaan / conditions with arabic examples) ===== */
+  .word-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    gap: .7rem;
+    margin: 1rem 0 1.8rem;
+  }
+  .word-card{
+    background:#fbf6ea; border:1px solid rgba(168,130,60,0.4);
+    padding: .8rem .9rem; text-align:center;
+  }
+  .word-card .wc-label{
+    font-family:'Jost', sans-serif; font-size:.68rem; letter-spacing:.06em;
+    text-transform:uppercase; color: var(--gold); margin-bottom:.5rem;
+  }
+  .word-card .wc-arabic{
+    font-family:'Amiri', serif; direction:rtl; font-size:1.15rem; color: var(--ink);
+  }
+
+  /* ===== Marker chips / harakat chips ===== */
+  .marker-chip{
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-family:'Jost', sans-serif; font-size:.78rem;
+    background: var(--gold-light); color: var(--teal-deep);
+    padding:.3rem .7rem; margin: .3rem .4rem .3rem 0;
+  }
+  .marker-chip .glyph{ font-family:'Amiri', serif; font-size:1rem; }
+
+  /* ===== Toggle control ===== */
+  .toggle-row{
+    display:flex; justify-content:flex-end; margin-bottom: 1rem;
+  }
+  .toggle-btn{
+    font-family:'Jost', sans-serif; font-size:.75rem; letter-spacing:.05em;
+    background: none; border: 1px solid var(--teal); color: var(--teal-deep);
+    padding:.4rem .8rem; cursor:pointer;
+    text-transform: uppercase;
+  }
+  .toggle-btn:hover{ background: var(--teal-pale); }
+  body.hide-translation .bait-translation{ display:none; }
+
+  /* ===== 3-part overview grid ===== */
+  .three-grid{
+    display:grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: .9rem;
+    margin: 1.5rem 0 2.2rem;
+  }
+  @media (max-width:640px){ .three-grid{ grid-template-columns:1fr; } }
+  .three-card{
+    padding: 1rem 1.1rem;
+    background: var(--teal-deep);
+    color: var(--parchment);
+  }
+  .three-card .fc-ar{ font-family:'Amiri', serif; direction:rtl; font-size:1.05rem; color: var(--gold-light); margin-bottom:.3rem; }
+  .three-card .fc-latin{ font-family:'Cormorant Garamond', serif; font-weight:700; font-size:1.1rem; }
+
+  /* ===== Wajah (reading variant) cards ===== */
+  .wajah-card{
+    background:#fbf6ea; border:1px solid rgba(168,130,60,0.4);
+    margin-bottom: 1rem; padding: 1.1rem 1.3rem;
+  }
+  .wajah-top{
+    display:flex; align-items:center; justify-content:space-between;
+    gap: 1rem; flex-wrap:wrap;
+    margin-bottom: .7rem;
+  }
+  .wajah-title{ font-size: .95rem; color: var(--ink); }
+  .wajah-title strong{ color: var(--teal-deep); }
+  .wajah-example{ font-family:'Amiri', serif; direction:rtl; font-size:1.4rem; color: var(--teal-deep); }
+  .wajah-count{
+    font-family:'Jost', sans-serif; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
+    background: var(--maroon); color:#fff; padding:.25rem .6rem; white-space:nowrap;
+  }
+  .wajah-breakdown{ font-size:.88rem; color: var(--ink-soft); }
+  .harakat-chip{
+    display:inline-block;
+    font-family:'Jost', sans-serif; font-size:.75rem;
+    background: var(--teal-pale); color: var(--teal-deep);
+    padding:.15rem .5rem; margin: .15rem .25rem .15rem 0;
+  }
+
+  footer{
+    text-align:center; padding: 2.5rem 1.5rem 3rem;
+    font-family:'Jost', sans-serif; font-size:.78rem;
+    color: var(--ink-soft);
+    border-top: 1px solid rgba(168,130,60,0.4);
+  }
+  footer .ar{ font-family:'Amiri', serif; direction:rtl; display:block; font-size:1.1rem; color: var(--gold); margin-bottom:.5rem; }
+
+  ::selection{ background: var(--gold-light); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Matan &amp; Syarah · Tajwid al-Qur'an</div>
+  <h1 class="arabic-title">الوقف على آخر الكلمة</h1>
+  <p class="latin-title">Waqaf di Akhir Kalimah</p>
+  <p class="subline">Bait 104–105 berserta syarahnya — tiga cara membunyikan huruf terakhir ketika berhenti: sukun, raum, dan ishmam.</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" data-target="panel-matan">Matan</button>
+    <button class="nav-btn" data-target="panel-jenis">Jenis Waqaf</button>
+    <button class="nav-btn" data-target="panel-keadaan">Keadaan Sukun Sahaja</button>
+    <button class="nav-btn" data-target="panel-hadhomir">Ha' Dhomir</button>
+    <button class="nav-btn" data-target="panel-wajah">Wajah Bacaan</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ MATAN ============ -->
+  <section id="panel-matan" class="panel active">
+    <h2 class="section-title">Matan <span class="ar">المتن</span></h2>
+    <p class="section-intro">Dua bait yang menerangkan cara membunyikan harakat huruf terakhir ketika waqaf.</p>
+
+    <div class="toggle-row"><button class="toggle-btn" id="toggleTranslationBtn">Sembunyi terjemahan</button></div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 104</div>
+      <div class="bait-arabic">وَحَاذِرِ الْوَقْفَ بِكُلِّ الْحَرَكَهْ &nbsp;&nbsp;❋❋&nbsp;&nbsp; إِلَّا إِذَا رُمْتَ فَبَعْضُ حَرَكَهْ</div>
+      <div class="bait-translation">Hindarkanlah daripada waqaf dengan membunyikan harakat terakhir, kecuali jika anda waqaf dengan cara Raum, hendaklah membunyikan setengah dari harakat.</div>
+    </div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 105</div>
+      <div class="bait-arabic">إِلَّا بِفَتْحٍ أَوْ بِنَصْبٍ وَأَشِمْ &nbsp;&nbsp;❋❋&nbsp;&nbsp; إِشَارَةً بِالضَّمِّ فِي رَفْعٍ وَضَمْ</div>
+      <div class="bait-translation">Kecuali dalam keadaan fathah atau nasab, dan bacalah dengan waqaf secara ishmam iaitu memuncungkan kedua-dua bibir ketika rafa' atau dhommah.</div>
+    </div>
+  </section>
+
+  <!-- ============ JENIS WAQAF ============ -->
+  <section id="panel-jenis" class="panel">
+    <h2 class="section-title">Jenis Waqaf <span class="ar">أنواع الوقف</span></h2>
+    <p class="section-intro">
+      <strong>Syarat waqaf di akhir kalimah:</strong> huruf terakhir bukanlah huruf mad. Apabila syarat ini dipenuhi, terdapat tiga jenis waqaf.
+    </p>
+
+    <div class="three-grid">
+      <div class="three-card"><div class="fc-ar">سكون</div><div class="fc-latin">Sukun sahaja</div></div>
+      <div class="three-card"><div class="fc-ar">روم</div><div class="fc-latin">Raum</div></div>
+      <div class="three-card"><div class="fc-ar">إشمام</div><div class="fc-latin">Ishmam</div></div>
+    </div>
+
+    <div class="type-card" data-type="Sukun">
+      <button class="type-head">
+        <span class="type-num">1</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Waqaf dengan Sukun Sahaja</span> —
+          <span class="type-name-arabic">بالسكون</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Amalan dan adat pembaca al-Qur'an</span>
+        <p>Iaitu menghilangkan baris daripada huruf yang diwaqafkan padanya secara mutlak. Kaedah ini menjadi amalan dan adat bagi pembaca al-Qur'an, sama ada yang mendalami bidang al-Qur'an ataupun tidak — keadaan ini tidak perlu dijelaskan lagi kerana ia sudah menjadi kebiasaan.</p>
+      </div></div>
+    </div>
+
+    <div class="type-card" data-type="Raum">
+      <button class="type-head">
+        <span class="type-num">2</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Waqaf dengan Raum</span> —
+          <span class="type-name-arabic">بالروم</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">1/3 baris · didengar oleh yang berhampiran sahaja</span>
+        <p>Iaitu mendatangkan sebahagian harakat atau baris dengan suara yang perlahan, sekadar didengari oleh orang yang berada berhampiran sahaja — manakala yang berada jauh tidak mendengarinya. Ulama al-Qur'an mengkadarkan waqaf dengan raum ini hanya mendatangkan 1/3 baris sahaja.</p>
+
+        <p><strong>Tempat yang membolehkan berlakunya waqaf Raum:</strong></p>
+        <div class="word-grid">
+          <div class="word-card"><div class="wc-label">Majrur &amp; kasrah</div><div class="wc-arabic">ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div></div>
+          <div class="word-card"><div class="wc-label">Marfu' &amp; dhommah</div><div class="wc-arabic">حَيْثُ</div></div>
+          <div class="word-card"><div class="wc-label">Marfu' &amp; dhommah</div><div class="wc-arabic">نَسْتَعِينُ</div></div>
+          <div class="word-card"><div class="wc-label">Buang tanwin + raum baris tinggal</div><div class="wc-arabic">عَذَابٌ أَلِيمٌ</div></div>
+        </div>
+        <p style="font-size:.85rem;">Kadar bacaan ya' (ي) mad hanya <strong>2 harakat</strong> sahaja kerana raum ini mengambil hukum wasal pada bacaan.</p>
+      </div></div>
+    </div>
+
+    <div class="type-card" data-type="Ishmam">
+      <button class="type-head">
+        <span class="type-num">3</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Waqaf dengan Ishmam</span> —
+          <span class="type-name-arabic">بالإشمام</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Hanya nampak, tidak kedengaran</span>
+        <p>Iaitu memuncungkan dua bibir mulut ketika sukun. Keadaan ini hanya diketahui oleh orang yang nampak penglihatan mata sahaja, adapun orang buta tidak dapat mengetahuinya — kerana ia tidak meninggalkan kesan pada bunyi, hanya pergerakan bibir mulut. Ishmam hanya berlaku pada dhommah dan marfu' sahaja.</p>
+
+        <p><strong>Tiga keadaan ishmam berlaku:</strong></p>
+        <div class="word-grid">
+          <div class="word-card"><div class="wc-label">i. Pertengahan kalimah</div><div class="wc-arabic">تَأْمَنَّا</div><div style="font-size:.75rem;color:var(--ink-soft);margin-top:.3rem;">Surah Yusuf: 11</div></div>
+          <div class="word-card"><div class="wc-label">ii. Pada haraf</div><div class="wc-arabic">رَغِيضَ &nbsp; وَقِيلَ</div></div>
+          <div class="word-card"><div class="wc-label">iii. Pada waqaf</div><div class="wc-arabic">— inilah perbahasan topik ini —</div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ KEADAAN SUKUN SAHAJA ============ -->
+  <section id="panel-keadaan" class="panel">
+    <h2 class="section-title">Sukun Sahaja <span class="ar">السكون فقط</span></h2>
+    <p class="section-intro">Terdapat beberapa keadaan yang hanya harus diwaqafkan dengan sukun sahaja — raum dan ishmam tidak berlaku padanya.</p>
+
+    <div class="word-grid">
+      <div class="word-card"><div class="wc-label">i. Maftuh</div><div class="wc-arabic">ٱلْعَـٰلَمِينَ</div></div>
+      <div class="word-card"><div class="wc-label">ii. Mansub</div><div class="wc-arabic">ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</div></div>
+      <div class="word-card"><div class="wc-label">iii. Ha' ta'nis</div><div class="wc-arabic">وَمَغْفِرَةٌ وَرَحْمَةٌ</div></div>
+      <div class="word-card"><div class="wc-label">iv. Mim jama'</div><div class="wc-arabic">أَنْعَمْتَ عَلَيْهِمْ</div></div>
+      <div class="word-card"><div class="wc-label">v. Baris a'ridh (mendatang)</div><div class="wc-arabic">وَلَا تَنَسَوُا۟ ٱلْفَضْلَ بَيْنَكُمْ</div></div>
+    </div>
+  </section>
+
+  <!-- ============ HA' DHOMIR ============ -->
+  <section id="panel-hadhomir" class="panel">
+    <h2 class="section-title">Hukum Ha' Dhomir <span class="ar">هاء الضمير</span></h2>
+    <p class="section-intro">Cara membunyikan ha' dhomir (kata ganti nama) ketika waqaf, bergantung kepada huruf sebelumnya.</p>
+
+    <h3 class="sub-title">Waqaf dengan sukun sahaja <span style="font-weight:400; font-size:1rem; color:var(--ink-soft);">(ditegah raum dan ishmam)</span></h3>
+    <div class="word-grid">
+      <div class="word-card"><div class="wc-label">i. Sebelum ha' dhommah</div><div class="wc-arabic">أَمْرُهُۥ &nbsp; يَرْفَعُهُۥ</div></div>
+      <div class="word-card"><div class="wc-label">ii. Sebelum ha' kasrah</div><div class="wc-arabic">بِهِۦ &nbsp; وَزَوْجِهِۦ</div></div>
+      <div class="word-card"><div class="wc-label">iii. Sebelum ha', waw sakinah (mad/lin)</div><div class="wc-arabic">عَقَلُوهُ &nbsp; وَلِيَرْضَوْهُ</div></div>
+      <div class="word-card"><div class="wc-label">iv. Sebelum ha', ya' sakinah (mad/lin)</div><div class="wc-arabic">فِيهِ &nbsp; لِوَٰلِدَيْهِ</div></div>
+    </div>
+
+    <h3 class="sub-title">Waqaf dengan raum dan ishmam <span style="font-weight:400; font-size:1rem; color:var(--ink-soft);">(selain waqaf dengan sukun sahaja)</span></h3>
+    <div class="word-grid">
+      <div class="word-card"><div class="wc-label">i. Sebelum ha', fathah</div><div class="wc-arabic">أَصْلَحْنَا لَهُۥ &nbsp; زَوْجَهُۥ &nbsp; وَأَنَّهُۥ</div></div>
+      <div class="word-card"><div class="wc-label">ii. Sebelum ha', alif</div><div class="wc-arabic">ٱجْتَبَىٰهُ &nbsp; وَهَدَىٰهُ</div></div>
+      <div class="word-card"><div class="wc-label">iii. Sebelum ha', huruf sukun sohih</div><div class="wc-arabic">فَلْيَصُمْهُ</div></div>
+    </div>
+  </section>
+
+  <!-- ============ WAJAH BACAAN ============ -->
+  <section id="panel-wajah" class="panel">
+    <h2 class="section-title">Wajah Bacaan <span class="ar">أوجه القراءة</span></h2>
+    <p class="section-intro">Contoh-contoh waqaf di atas sebahagian kalimah al-Qur'an dengan sukun, raum, dan ishmam — setiap jenis mad atau baris membawa bilangan wajah bacaan yang berbeza.</p>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">1. Mad muttasil yang <strong>maftuh</strong></div>
+        <div class="wajah-count">3 wajah</div>
+      </div>
+      <div class="wajah-example">ٱلسَّمَآءَ</div>
+      <div class="wajah-breakdown" style="margin-top:.7rem;">
+        <span class="harakat-chip">4 harakat · sukun</span>
+        <span class="harakat-chip">5 harakat · sukun</span>
+        <span class="harakat-chip">6 harakat · sukun</span>
+      </div>
+    </div>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">2. Mad muttasil yang <strong>maqsur</strong></div>
+        <div class="wajah-count">5 wajah</div>
+      </div>
+      <div class="wajah-example">ٱلسَّمَآءِ</div>
+      <div class="wajah-breakdown" style="margin-top:.7rem;">
+        <span class="harakat-chip">4 harakat · sukun</span>
+        <span class="harakat-chip">5 harakat · sukun</span>
+        <span class="harakat-chip">6 harakat · sukun</span>
+        <span class="harakat-chip">4 harakat · raum</span>
+        <span class="harakat-chip">5 harakat · raum</span>
+      </div>
+    </div>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">3. Mad muttasil yang <strong>marfu'</strong></div>
+        <div class="wajah-count">8 wajah</div>
+      </div>
+      <div class="wajah-example">يَشَآءُ</div>
+      <div class="wajah-breakdown" style="margin-top:.7rem;">
+        <span class="harakat-chip">4 harakat · sukun</span>
+        <span class="harakat-chip">5 harakat · sukun</span>
+        <span class="harakat-chip">6 harakat · sukun</span>
+        <span class="harakat-chip">4 harakat · ishmam</span>
+        <span class="harakat-chip">5 harakat · ishmam</span>
+        <span class="harakat-chip">6 harakat · ishmam</span>
+        <span class="harakat-chip">4 harakat · raum</span>
+        <span class="harakat-chip">5 harakat · raum</span>
+      </div>
+    </div>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">4. A'ridh mutlak yang <strong>muftah</strong></div>
+        <div class="wajah-count">3 wajah</div>
+      </div>
+      <div class="wajah-breakdown">
+        <span class="harakat-chip">2 harakat · sukun</span>
+        <span class="harakat-chip">4 harakat · sukun</span>
+        <span class="harakat-chip">6 harakat · sukun</span>
+      </div>
+    </div>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">5. A'ridh mutlak yang <strong>dhommah / madhmum</strong></div>
+        <div class="wajah-count">7 wajah</div>
+      </div>
+      <div class="wajah-example">ٱلنَّاسُ</div>
+      <div class="wajah-breakdown" style="margin-top:.7rem;">
+        <span class="harakat-chip">2 harakat · sukun</span>
+        <span class="harakat-chip">4 harakat · sukun</span>
+        <span class="harakat-chip">6 harakat · sukun</span>
+        <span class="harakat-chip">2 harakat · ishmam</span>
+        <span class="harakat-chip">4 harakat · ishmam</span>
+        <span class="harakat-chip">6 harakat · ishmam</span>
+        <span class="harakat-chip">2 harakat · raum</span>
+      </div>
+    </div>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">6. A'ridh mutlak yang <strong>maksur</strong></div>
+        <div class="wajah-count">4 wajah</div>
+      </div>
+      <div class="wajah-example">ٱلنَّارِ</div>
+      <div class="wajah-breakdown" style="margin-top:.7rem;">
+        <span class="harakat-chip">2 harakat · sukun</span>
+        <span class="harakat-chip">4 harakat · sukun</span>
+        <span class="harakat-chip">6 harakat · sukun</span>
+        <span class="harakat-chip">2 harakat · raum</span>
+      </div>
+    </div>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">7. Mad lazim yang <strong>maftuh</strong></div>
+        <div class="wajah-count">1 wajah</div>
+      </div>
+      <div class="wajah-example">صَوَآفَّ</div>
+      <div class="wajah-breakdown" style="margin-top:.7rem;">
+        <span class="harakat-chip">6 harakat · sukun</span>
+      </div>
+    </div>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">8. Mad lazim yang <strong>maksur</strong></div>
+        <div class="wajah-count">2 wajah</div>
+      </div>
+      <div class="wajah-example">مُضَآرٍّ</div>
+      <div class="wajah-breakdown" style="margin-top:.7rem;">
+        <span class="harakat-chip">6 harakat · sukun</span>
+        <span class="harakat-chip">6 harakat · raum</span>
+      </div>
+    </div>
+
+    <div class="wajah-card">
+      <div class="wajah-top">
+        <div class="wajah-title">9. Mad lazim yang <strong>madhmum</strong></div>
+        <div class="wajah-count">3 wajah</div>
+      </div>
+      <div class="wajah-example">جَآنٌّ</div>
+      <div class="wajah-breakdown" style="margin-top:.7rem;">
+        <span class="harakat-chip">6 harakat · sukun</span>
+        <span class="harakat-chip">6 harakat · ishmam</span>
+        <span class="harakat-chip">6 harakat · raum</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="ar">صدق الله العظيم</span>
+  Disusun semula daripada matan dan syarah Waqaf di Akhir Kalimah (ms. 197–202).
+</footer>
+
+<script>
+  // Tab navigation
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const panels = document.querySelectorAll('.panel');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Accordion type cards
+  document.querySelectorAll('.type-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const card = head.parentElement;
+      const body = card.querySelector('.type-body');
+      const wasOpen = card.classList.contains('open');
+      card.parentElement.querySelectorAll('.type-card.open').forEach(c => {
+        if (c !== card) {
+          c.classList.remove('open');
+          c.querySelector('.type-body').style.maxHeight = null;
+        }
+      });
+      if (wasOpen) {
+        card.classList.remove('open');
+        body.style.maxHeight = null;
+      } else {
+        card.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Translation toggle
+  const toggleBtn = document.getElementById('toggleTranslationBtn');
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('hide-translation');
+    toggleBtn.textContent = document.body.classList.contains('hide-translation')
+      ? 'Tunjuk terjemahan'
+      : 'Sembunyi terjemahan';
+  });
+</script>
+
+<script src="nav.js"></script>
+</body>
+</html>

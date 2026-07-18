@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waqaf dan Ibtida'</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment: #F2E9D8;
+    --parchment-deep: #E8DBC0;
+    --ink: #211C14;
+    --ink-soft: #4A4034;
+    --teal-deep: #0D3B36;
+    --teal: #17564C;
+    --teal-pale: #DCE7E1;
+    --gold: #A8823C;
+    --gold-light: #D4B76A;
+    --maroon: #7A2430;
+    --maroon-pale: #F0DCDC;
+    --shadow: rgba(20, 15, 5, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--parchment);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(168,130,60,0.06), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(23,86,76,0.06), transparent 40%);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    line-height: 1.7;
+  }
+
+  /* ===== Ornamental frame (signature element) ===== */
+  .ornament-corner{
+    position: absolute;
+    width: 34px; height: 34px;
+    pointer-events: none;
+  }
+  .ornament-corner svg{ width:100%; height:100%; display:block; }
+  .oc-tl{ top: -2px; left: -2px; }
+  .oc-tr{ top: -2px; right: -2px; transform: scaleX(-1); }
+  .oc-bl{ bottom: -2px; left: -2px; transform: scaleY(-1); }
+  .oc-br{ bottom: -2px; right: -2px; transform: scale(-1,-1); }
+
+  .framed{
+    position: relative;
+    border: 1.5px solid var(--gold);
+    outline: 1px solid rgba(168,130,60,0.35);
+    outline-offset: -6px;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position: relative;
+    padding: 1.7rem 1.5rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--teal-deep), var(--teal) 130%);
+    color: var(--parchment);
+    overflow: hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg, rgba(212,183,106,0.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:.68rem;
+    color: var(--gold-light);
+    margin-bottom: .55rem;
+  }
+  .arabic-title{
+    font-family:'Amiri', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    direction: rtl;
+    margin: 0 0 .3rem;
+    color:#fff;
+  }
+  .latin-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: var(--parchment);
+    letter-spacing:.02em;
+    margin:0;
+  }
+  .subline{
+    max-width: 560px;
+    margin: .8rem auto 0;
+    font-size: .85rem;
+    color: rgba(242,233,216,0.78);
+  }
+
+  /* ===== Nav ===== */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(168,130,60,0.4);
+  }
+  .nav-inner{
+    max-width: 920px; margin:0 auto;
+    display:flex; gap: .25rem;
+    overflow-x:auto;
+    padding: .3rem .5rem;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .nav-inner::-webkit-scrollbar{ display:none; }
+  .nav-btn{
+    font-family:'Jost', sans-serif;
+    font-size:.78rem;
+    letter-spacing:.05em;
+    white-space:nowrap;
+    background:none; border:none; cursor:pointer;
+    color: var(--ink-soft);
+    padding: .8rem .9rem;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-btn:hover{ color: var(--teal-deep); }
+  .nav-btn.active{
+    color: var(--maroon);
+    border-bottom-color: var(--maroon);
+    font-weight: 600;
+  }
+
+  main{ max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+  section.panel{ display:none; }
+  section.panel.active{ display:block; animation: fadein .35s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  h2.section-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin: 0 0 .3rem;
+    display:flex; align-items:baseline; gap:.6rem;
+  }
+  h2.section-title .ar{
+    font-family:'Amiri', serif;
+    font-size:1.3rem;
+    color: var(--gold);
+    direction: rtl;
+  }
+  .section-intro{ color: var(--ink-soft); margin: 0 0 2rem; font-size: .95rem; }
+
+  /* ===== Verse (bait) cards ===== */
+  .bait{
+    position: relative;
+    margin: 0 0 1.6rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+    background: #fbf6ea;
+  }
+  .bait-number{
+    font-family:'Jost', sans-serif;
+    font-size:.7rem;
+    letter-spacing:.15em;
+    color: var(--gold);
+    text-transform:uppercase;
+    margin-bottom:.5rem;
+  }
+  .bait-arabic{
+    font-family:'Amiri', serif;
+    direction: rtl;
+    text-align: center;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    color: var(--ink);
+    line-height: 2.1;
+    margin-bottom: 1rem;
+  }
+  .bait-translation{
+    font-size: .93rem;
+    color: var(--ink-soft);
+    border-top: 1px dashed rgba(168,130,60,0.5);
+    padding-top: .9rem;
+  }
+
+  /* ===== Quran example boxes ===== */
+  .quran-box{
+    position:relative;
+    margin: 1rem 0 1.5rem;
+    padding: 1.3rem 1.5rem;
+    background: var(--teal-pale);
+    border-inline-start: 4px solid var(--teal);
+  }
+  .quran-arabic{
+    font-family:'Amiri', serif;
+    direction: rtl;
+    text-align:center;
+    font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+    color: var(--teal-deep);
+    line-height: 2;
+    margin-bottom: .8rem;
+  }
+  .quran-translation{ font-size:.9rem; color: var(--ink-soft); }
+  .quran-ref{
+    font-family:'Jost', sans-serif;
+    font-size:.72rem;
+    letter-spacing:.05em;
+    color: var(--teal);
+    text-transform:uppercase;
+    margin-top:.6rem;
+  }
+
+  /* ===== Definition rows ===== */
+  .def-grid{
+    display:grid; grid-template-columns: 110px 1fr;
+    gap:.4rem 1rem;
+    margin: 1.2rem 0 1.8rem;
+    font-size:.95rem;
+  }
+  .def-label{
+    font-family:'Jost', sans-serif;
+    font-size:.75rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color: var(--gold);
+    padding-top:.15rem;
+  }
+
+  /* ===== Type cards (accordion) ===== */
+  .type-card{
+    border: 1px solid rgba(168,130,60,0.4);
+    margin-bottom: .9rem;
+    background: #fbf6ea;
+    overflow:hidden;
+  }
+  .type-head{
+    display:flex; align-items:center; gap:.9rem;
+    width:100%; text-align:left;
+    background:none; border:none; cursor:pointer;
+    padding: 1rem 1.3rem;
+    font-family:'Lora', serif;
+    color: var(--ink);
+  }
+  .type-num{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700; font-size:1.5rem;
+    color: var(--gold);
+    min-width: 2ch;
+  }
+  .type-name-wrap{ flex:1; }
+  .type-name-latin{ font-weight:600; font-size:1.05rem; }
+  .type-name-arabic{ font-family:'Amiri', serif; direction:rtl; color: var(--ink-soft); font-size:.95rem; }
+  .type-chevron{
+    font-family:'Jost', sans-serif;
+    color: var(--teal);
+    transition: transform .25s;
+    font-size: 1rem;
+  }
+  .type-card.open .type-chevron{ transform: rotate(45deg); }
+  .type-body{
+    max-height:0; overflow:hidden;
+    transition: max-height .35s ease;
+    padding: 0 1.3rem;
+  }
+  .type-card.open .type-body{ padding-bottom: 1.3rem; }
+  .type-body-inner{ font-size:.93rem; color: var(--ink-soft); }
+  .type-body-inner p{ margin: 0 0 .8rem; }
+  .type-body-inner strong{ color: var(--ink); }
+  .hukum-tag{
+    display:inline-block;
+    font-family:'Jost', sans-serif;
+    font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;
+    background: var(--teal-pale); color: var(--teal-deep);
+    padding: .2rem .6rem; margin-bottom:.7rem;
+  }
+  .type-card[data-type="Qabih"] .hukum-tag{ background: var(--maroon-pale); color: var(--maroon); }
+
+  /* ===== Marker chips ===== */
+  .marker-chip{
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-family:'Jost', sans-serif; font-size:.78rem;
+    background: var(--gold-light); color: var(--teal-deep);
+    padding:.3rem .7rem; margin: .3rem .4rem .3rem 0;
+  }
+  .marker-chip .glyph{ font-family:'Amiri', serif; font-size:1rem; }
+
+  /* ===== Toggle control ===== */
+  .toggle-row{
+    display:flex; justify-content:flex-end; margin-bottom: 1rem;
+  }
+  .toggle-btn{
+    font-family:'Jost', sans-serif; font-size:.75rem; letter-spacing:.05em;
+    background: none; border: 1px solid var(--teal); color: var(--teal-deep);
+    padding:.4rem .8rem; cursor:pointer;
+    text-transform: uppercase;
+  }
+  .toggle-btn:hover{ background: var(--teal-pale); }
+  body.hide-translation .bait-translation,
+  body.hide-translation .quran-translation{ display:none; }
+
+  /* ===== 4-part overview grid ===== */
+  .four-grid{
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap: .9rem;
+    margin: 1.5rem 0 2.2rem;
+  }
+  @media (max-width:560px){ .four-grid{ grid-template-columns:1fr; } }
+  .four-card{
+    padding: 1rem 1.1rem;
+    background: var(--teal-deep);
+    color: var(--parchment);
+  }
+  .four-card .fc-ar{ font-family:'Amiri', serif; direction:rtl; font-size:1.05rem; color: var(--gold-light); margin-bottom:.3rem; }
+  .four-card .fc-latin{ font-family:'Cormorant Garamond', serif; font-weight:700; font-size:1.15rem; }
+
+  footer{
+    text-align:center; padding: 2.5rem 1.5rem 3rem;
+    font-family:'Jost', sans-serif; font-size:.78rem;
+    color: var(--ink-soft);
+    border-top: 1px solid rgba(168,130,60,0.4);
+  }
+  footer .ar{ font-family:'Amiri', serif; direction:rtl; display:block; font-size:1.1rem; color: var(--gold); margin-bottom:.5rem; }
+
+  ::selection{ background: var(--gold-light); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Matan &amp; Syarah · Tajwid al-Qur'an</div>
+  <h1 class="arabic-title">الوقف والإبتداء</h1>
+  <p class="latin-title">Waqaf dan Ibtida'</p>
+  <p class="subline">Bait 73–78 berserta syarahnya — panduan tentang cara berhenti dan memulakan semula bacaan al-Qur'an tanpa merosakkan makna.</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" data-target="panel-nazam">Matan</button>
+    <button class="nav-btn" data-target="panel-syarah">Syarah</button>
+    <button class="nav-btn" data-target="panel-pembahagian">4 Bahagian Waqaf</button>
+    <button class="nav-btn" data-target="panel-ikhtiyari">Waqaf Ikhtiyari</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ NAZAM ============ -->
+  <section id="panel-nazam" class="panel active">
+    <h2 class="section-title">Matan <span class="ar">المتن</span></h2>
+    <p class="section-intro">Enam bait yang mengangkat tajuk waqaf dan ibtida', dipetik daripada matan tajwid.</p>
+
+    <div class="toggle-row"><button class="toggle-btn" id="toggleTranslationBtn">Sembunyi terjemahan</button></div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 73</div>
+      <div class="bait-arabic">وَبَعْدَ تَجْوِيْدِكَ لِلْحُرُوفِ &nbsp;&nbsp;❋❋&nbsp;&nbsp; لَابُدَّ مِنْ مَعْرِفَةِ الْوُقُوفِ</div>
+      <div class="bait-translation">Setelah mengetahui tentang tajwid bagi setiap huruf, maka selepas itu hendaklah mengetahui tentang waqaf.</div>
+    </div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 74</div>
+      <div class="bait-arabic">وَالِابْتِدَاءِ وَهْيَ تُقْسَمُ إِذَنْ &nbsp;&nbsp;❋❋&nbsp;&nbsp; ثَلَاثَةً تَامٌّ وَكَافٍ وَحَسَنْ</div>
+      <div class="bait-translation">Dan mengetahui tentang ibtida'. Dan waqaf terbahagi kepada tiga bahagian: Tam, Kafi dan Hasan.</div>
+    </div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 75</div>
+      <div class="bait-arabic">وَهْيَ لِمَا تَمَّ فَإِنْ لَمْ يُوجَدِ &nbsp;&nbsp;❋❋&nbsp;&nbsp; تَعَلُّقٌ أَوْ كَانَ مَعْنًى فَابْتَدِي</div>
+      <div class="bait-translation">Iaitu ketika memberhentikan bacaan pada kalimah yang tidak ada kaitan dari sudut lafaz dan makna dengan kalimah selepasnya. Atau ada kaitan dari sudut makna dan tiada kaitan dari sudut lafaz. Maka boleh terus memulakan bacaan dengan kalimah selepasnya.</div>
+    </div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 76</div>
+      <div class="bait-arabic">فَالتَّامُ فَالْكَافِي وَلَفْظًا فَامْنَعَنْ &nbsp;&nbsp;❋❋&nbsp;&nbsp; إِلَّا رُؤُوسَ الْآيِ جَوِّزْ فَالْحَسَنْ</div>
+      <div class="bait-translation">Maka yang pertama disebut waqaf Tam, yang kedua waqaf Kafi — tidak ada kaitan dari sudut lafaz akan tetapi ada kaitan dari sudut makna. Jika waqaf pada kalimah yang ada kaitan dari sudut lafaz dengan kalimah selepasnya, maka jangan mulakan bacaan dari kalimah selepasnya, kecuali pada akhir ayat boleh terus mulakan bacaan dengan ayat selepasnya. Yang ketiga ini dipanggil waqaf Hasan.</div>
+    </div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 77</div>
+      <div class="bait-arabic">وَغَيْرُ مَا تَمَّ قَبِيحٌ وَلَهُ &nbsp;&nbsp;❋❋&nbsp;&nbsp; يُوقَفُ مُضْطَرًّا وَيُبْدَا قَبْلَهُ</div>
+      <div class="bait-translation">Jika waqaf pada kalimah yang tidak sempurna maka waqafnya dipanggil waqaf Qabih. Boleh diwaqafkan ketika terpaksa, dan memulakan semula bacaan dengan kalimah sebelumnya yang menepati maksud.</div>
+    </div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 78</div>
+      <div class="bait-arabic">وَلَيْسَ فِي الْقُرْآنِ مِنْ وَقْفٍ وَجَبْ &nbsp;&nbsp;❋❋&nbsp;&nbsp; وَلَا حَرَامٌ غَيْرَ مَا لَهُ سَبَبْ</div>
+      <div class="bait-translation">Tidak terdapat di dalam al-Qur'an waqaf wajib dan juga tidak ada waqaf haram, melainkan kerana adanya sebab-sebab tertentu.</div>
+    </div>
+  </section>
+
+  <!-- ============ SYARAH ============ -->
+  <section id="panel-syarah" class="panel">
+    <h2 class="section-title">Syarah <span class="ar">الشرح</span></h2>
+    <p class="section-intro">Huraian ringkas terhadap makna nazam di atas.</p>
+
+    <p>Pembaca al-Qur'an tidak mampu membaca surah al-Qur'an ataupun sesuatu kisah daripadanya dengan satu nafas. Pembaca juga tahu bahawa tidak harus (haram) bernafas di celah-celah kalimah ketika menyambung bacaan, dan juga tidak boleh bernafas di tengah-tengah kalimah.</p>
+
+    <p>Oleh itu menjadi kewajipan memilih waqaf — tempat berhenti — untuk bernafas dan berehat. Menjadi kewajipan kepada pembaca untuk memulakan bacaan selepas bernafas dan berehat pada tempat yang tidak merosakkan makna dan kefahaman. Para imam mengkhususkan pembelajaran waqaf dan ibtida' serta mengetahuinya dengan pengetahuan yang sempurna, dan ia menjadi tuntutan yang amat penting.</p>
+
+    <div class="def-grid">
+      <div class="def-label">Definisi · Bahasa</div>
+      <div>Tahan dan sekat.</div>
+      <div class="def-label">Definisi · Istilah</div>
+      <div>Memutuskan suara di atas kalimah al-Qur'an sekadar masa yang diambil untuk bernafas, sebelum meneruskan bacaan.</div>
+      <div class="def-label">Hukum Waqaf</div>
+      <div>Harus, selama mana tidak terdapat perkara yang mewajibkan atau menegahnya.</div>
+    </div>
+
+    <p>Di dalam al-Qur'an tidak terdapat waqaf wajib yang menyebabkan pembaca berdosa jika meninggalkannya. Tidak juga terdapat waqaf haram yang menyebabkan pembaca berdosa jika membuatnya.</p>
+
+    <p><strong>Namun ada satu kaedah penting:</strong> sekiranya menyambungkan bacaan akan menyebabkan berubah makna, maka menjadi <em>lazim</em> untuk berhenti (waqaf). Dan sekiranya berhenti (waqaf) itu sendiri yang menyebabkan berubah makna, maka wajib disambung bacaan.</p>
+  </section>
+
+  <!-- ============ 4 BAHAGIAN WAQAF ============ -->
+  <section id="panel-pembahagian" class="panel">
+    <h2 class="section-title">Pembahagian Waqaf <span class="ar">أقسام الوقف</span></h2>
+    <p class="section-intro">Secara keseluruhan, waqaf terbahagi kepada empat bahagian mengikut sebab ia berlaku.</p>
+
+    <div class="four-grid">
+      <div class="four-card"><div class="fc-ar">اختباري</div><div class="fc-latin">Ikhtibari</div></div>
+      <div class="four-card"><div class="fc-ar">اضطراري</div><div class="fc-latin">Idthirari</div></div>
+      <div class="four-card"><div class="fc-ar">انتظاري</div><div class="fc-latin">Intizhari</div></div>
+      <div class="four-card"><div class="fc-ar">اختياري</div><div class="fc-latin">Ikhtiyari</div></div>
+    </div>
+
+    <div class="type-card" data-type="Ikhtibari">
+      <button class="type-head">
+        <span class="type-num">1</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Ikhtibari</span> —
+          <span class="type-name-arabic">اختباري</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Harus, semasa ujian / pengajaran</span>
+        <p>Pembaca berhenti di atas kalimah yang bukan tempat waqaf. Ia berlaku ketika ujian atau pengajaran, untuk menerangkan hukum yang ada pada kalimah yang dihentikan padanya. Dinamakan Ikhtibari kerana guru akan mendapat jawapan atas soalan yang ditanya, atau mengajarkan kepada pelajar sesuatu hukum — walaupun tempat itu bukan tempat waqaf sebenarnya.</p>
+        <p><strong>Hukumnya:</strong> harus waqaf di atas mana-mana kalimah sahaja di dalam al-Qur'an selama dalam proses ujian dan pembelajaran. Kemudian pembaca kembali menyambung bacaan dengan mengulang kembali ayat tersebut, dan sambung dengan ayat selepasnya sekiranya elok pada makna. Jika tidak elok, maka bermula dengan kalimah-kalimah sebelumnya yang elok.</p>
+      </div></div>
+    </div>
+
+    <div class="type-card" data-type="Idthirari">
+      <button class="type-head">
+        <span class="type-num">2</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Idthirari</span> —
+          <span class="type-name-arabic">اضطراري</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Harus, ketika darurat</span>
+        <p>Berlaku kepada pembaca semasa membaca al-Qur'an disebabkan darurat — seperti menguap, bersin, nafas pendek, atau tidak mampu meneruskan bacaan kerana lupa, tersilap sebut baris, tersilap baca kalimah, tangisan, atau sebarang keadaan yang menyebabkan bacaan terhenti secara tiba-tiba. Dinamakan Idthirari kerana sebabnya berhenti secara tiba-tiba semasa membaca.</p>
+        <p><strong>Hukumnya:</strong> harus berhenti di atas mana-mana kalimah sehingga hilangnya darurat yang menyebabkan berhenti tadi. Kemudian pembaca kembali kepada kalimah yang dia berhenti tadi dan menyambungkannya dengan kalimah selepasnya jika sesuai; sekiranya tidak, maka mulakan dengan kalimah sebelumnya.</p>
+      </div></div>
+    </div>
+
+    <div class="type-card" data-type="Intizhari">
+      <button class="type-head">
+        <span class="type-num">3</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Intizhari</span> —
+          <span class="type-name-arabic">انتظاري</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Harus, semasa jama' riwayat</span>
+        <p>Waqaf di atas kalimah al-Qur'an dengan tujuan mendatangkan wajah-wajah qiraat yang berbeza ketika membaca al-Qur'an secara jama' riwayat. Dinamakan Intizhari kerana guru menunggu pelajar membaca dan mengulang wajah-wajah bacaan yang berbeza pada ayat yang sama.</p>
+        <p><strong>Hukumnya:</strong> harus bagi pembaca waqaf di mana-mana kalimah sekiranya pembaca mengulang sebutan wajah bacaan yang berbeza.</p>
+      </div></div>
+    </div>
+
+    <div class="type-card" data-type="Ikhtiyari">
+      <button class="type-head">
+        <span class="type-num">4</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Ikhtiyari</span> —
+          <span class="type-name-arabic">اختياري</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Harus, atas pilihan pembaca</span>
+        <p>Waqaf di atas kalimah al-Qur'an atas pilihan pembaca sendiri, bukannya disebabkan sesuatu keuzuran yang memaksa bacaan dihentikan serta-merta. Dinamakan Ikhtiyari kerana waqaf ini atas pilihan dan kehendak pembaca.</p>
+        <p><strong>Hukumnya:</strong> harus waqaf di atasnya, melainkan apabila berlaku perubahan makna jika waqaf dibuat — maka pada ketika itu wajib disambung bacaan.</p>
+        <p>Kerana jenis inilah yang paling kerap digunakan pembaca, ia terbahagi pula kepada empat peringkat — lihat tab <strong>"Waqaf Ikhtiyari"</strong>.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ WAQAF IKHTIYARI (Tam/Kafi/Hasan/Qabih) ============ -->
+  <section id="panel-ikhtiyari" class="panel">
+    <h2 class="section-title">Waqaf Ikhtiyari <span class="ar">الوقف الاختياري</span></h2>
+    <p class="section-intro">Waqaf Ikhtiyari terbahagi kepada empat peringkat, disusun dari yang paling sempurna kepada yang paling tidak elok.</p>
+
+    <div class="type-card" data-type="Tam">
+      <button class="type-head">
+        <span class="type-num">1</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Waqaf Tam</span> —
+          <span class="type-name-arabic">الوقف التام</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Sempurna · tiada kaitan lafaz atau makna</span>
+        <p><strong>Ta'rif:</strong> waqaf di atas kalimah yang sempurna dan tiada kaitan dengan ayat selepasnya secara mutlak, sama ada dari sudut lafaz atau makna. Dinamakan waqaf Tam kerana kalam sempurna di situ, dan tidak berhajat kepada ayat selepasnya. Ia biasanya terdapat di akhir surah, akhir ayat, selepas selesai kisah-kisah dalam al-Qur'an, dan pada pengakhiran sesuatu hukum — namun kadang-kadang juga terdapat pada pertengahan atau permulaan ayat.</p>
+
+        <p><strong>Dua jenis Waqaf Tam:</strong></p>
+        <p><strong>Jenis pertama</strong> — lazim waqaf padanya. Jika disambung bacaan dengan ayat selepasnya, akan berubah makna daripada yang asal. Maka ketika hendak memulakan bacaan, terus ambil ayat selepasnya.<br>
+        <span class="marker-chip"><span class="glyph">مـ</span> Tanda: mim kecil di atas kalimah</span></p>
+
+        <div class="quran-box">
+          <div class="quran-arabic">لَقَدْ سَمِعَ اللَّهُ قَوْلَ الَّذِينَ قَالُوٓا۟ إِنَّ اللَّهَ فَقِيرٌ وَنَحْنُ أَغْنِيَآءُ ۘ سَنَكْتُبُ مَا قَالُوا۟ وَقَتْلَهُمُ الْأَنۢبِيَآءَ بِغَيْرِ حَقٍّ وَنَقُولُ ذُوقُوا۟ عَذَابَ الْحَرِيقِ</div>
+          <div class="quran-translation">Sesungguhnya Allah telah mendengar perkataan orang-orang (Yahudi) yang mengatakan: bahawasanya Allah miskin dan kami ialah orang-orang kaya. Kami (Allah) akan menuliskan perkataan mereka itu dan perbuatan mereka membunuh Nabi-nabi dengan tidak ada alasan yang membenarkannya, dan Kami akan katakan kepada mereka: "Rasalah kamu azab seksa yang sentiasa membakar."</div>
+          <div class="quran-ref">Surah Ali-Imran, ayat 181</div>
+        </div>
+
+        <p><strong>Jenis kedua</strong> — elok waqaf padanya, dan elok juga memulakan semula bacaan dengan terus mengambil ayat selepasnya. Maksudnya, waqaf ini harus disambungkan dengan ayat selepasnya selama mana tidak membawa kepada perubahan makna yang dikehendaki Allah.<br>
+        <span class="marker-chip"><span class="glyph">قلے</span> Tanda: huruf qaf–lam di kalimah yang elok waqaf padanya</span></p>
+
+        <p style="font-size:.85rem; color:var(--ink-soft); margin-top:1rem;">Contoh terdapat pada akhir ayat (al-Baqarah: 5), sebelum akhir ayat (al-Ahzab: 39), pertengahan ayat (al-Furqan: 29), dan awal ayat (al-Mudassir: 37–38) — menunjukkan Waqaf Tam boleh muncul di pelbagai kedudukan dalam ayat, bukan semata-mata di penghujungnya.</p>
+      </div></div>
+    </div>
+
+    <div class="type-card" data-type="Kafi">
+      <button class="type-head">
+        <span class="type-num">2</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Waqaf Kafi</span> —
+          <span class="type-name-arabic">الوقف الكافي</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Sempurna · kaitan makna sahaja</span>
+        <p><strong>Takrif:</strong> waqaf di atas kalam yang sempurna, cuma masih ada kaitan dengan ayat selepasnya dari sudut makna, bukan dari sudut lafaz.</p>
+
+        <div class="quran-box">
+          <div class="quran-arabic">إِنَّ الَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ ۝ خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰٓ أَبْصَٰرِهِمْ غِشَٰوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ</div>
+          <div class="quran-translation">Sesungguhnya orang-orang kafir, sama sahaja kepada mereka sama ada engkau beri amaran atau tidak, mereka tidak akan beriman. Allah mematerikan atas hati mereka serta pendengaran mereka, dan pada penglihatan mereka ada penutupnya; dan bagi mereka disediakan azab seksa yang amat besar.</div>
+          <div class="quran-ref">Surah al-Baqarah, ayat 6–7</div>
+        </div>
+
+        <p><strong>Hukumnya:</strong> elok berhenti padanya, dan elok juga mulakan bacaan dengan ayat selepasnya — seperti waqaf Tam. Cuma waqaf pada Tam adalah lebih elok berbanding Kafi.<br>
+        <span class="marker-chip"><span class="glyph">ج</span> Tanda: huruf jim</span></p>
+      </div></div>
+    </div>
+
+    <div class="type-card" data-type="Hasan">
+      <button class="type-head">
+        <span class="type-num">3</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Waqaf Hasan</span> —
+          <span class="type-name-arabic">الوقف الحسن</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Sempurna · kaitan lafaz dan makna</span>
+        <p><strong>Takrif:</strong> waqaf di atas kalimah yang sempurna, tetapi masih ada kaitan dengan ayat selepasnya dari sudut lafaz dan makna. Dinamakan Hasan kerana elok atau bagus berhenti padanya. Yang memerlukan penelitian ialah sama ada elok memulakan semula bacaan dengan ayat selepasnya.</p>
+
+        <p><strong>Terdapat pada pertengahan ayat:</strong></p>
+        <div class="quran-box">
+          <div class="quran-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="quran-translation">Dengan nama Allah, Yang Maha Pemurah, lagi Maha Mengasihani.</div>
+          <div class="quran-ref">Surah al-Fatihah, ayat 1</div>
+        </div>
+        <p>Elok waqaf padanya, akan tetapi untuk memulakan semula bacaan tidak sesuai dengan terus mengambil ayat selepasnya, kerana terlalu berkait rapat dari sudut makna dan lafaz.</p>
+
+        <p><strong>Terdapat pada akhir ayat, dengan dua keadaan:</strong></p>
+        <p>i. Waqaf di akhir ayat yang tidak membawa kepada terpesong makna — contohnya ayat Bismillah di atas.</p>
+        <p>ii. Waqaf di akhir ayat yang membawa kepada terpesong makna, contohnya:</p>
+        <div class="quran-box">
+          <div class="quran-arabic">فَوَيْلٌ لِّلْمُصَلِّينَ</div>
+          <div class="quran-translation">(Kalau orang yang demikian dikira dari bilangan orang-orang yang mendustakan ugama), maka kecelakaan besar bagi orang-orang ahli sembahyang —</div>
+          <div class="quran-ref">Surah al-Ma'un, ayat 4</div>
+        </div>
+        <p style="font-size:.85rem;">Ayat ini perlu disambung dengan ayat selepasnya (yang menerangkan sifat golongan yang dimaksudkan) supaya makna tidak terpesong seolah-olah semua orang yang bersembahyang dicela.</p>
+
+        <p><strong>Peringatan:</strong> kadang-kadang waqaf Hasan (elok berhenti) tetapi memulakan bacaan dengan ayat selepasnya membawa kepada hukum Qabih (tidak elok), contohnya pada permulaan Surah al-Mumtahanah — memulakan dari <em>"وَعَدُوَّكُمْ..."</em> tanpa konteks ayat sebelumnya boleh mengelirukan makna asal larangan mengambil musuh Allah sebagai teman rapat.</p>
+      </div></div>
+    </div>
+
+    <div class="type-card" data-type="Qabih">
+      <button class="type-head">
+        <span class="type-num">4</span>
+        <span class="type-name-wrap">
+          <span class="type-name-latin">Waqaf Qabih</span> —
+          <span class="type-name-arabic">الوقف القبيح</span>
+        </span>
+        <span class="type-chevron">+</span>
+      </button>
+      <div class="type-body"><div class="type-body-inner">
+        <span class="hukum-tag">Tidak sempurna · elak melainkan darurat</span>
+        <p><strong>Ta'rif:</strong> waqaf di atas kalimah yang tidak sempurna. Waqaf padanya membawa kepada rosaknya makna kerana terlalu berkait dengan ayat selepasnya dari sudut makna dan lafaz. Dinamakan Qabih kerana tidak elok waqaf padanya, dan pembaca tidak boleh sengaja waqaf padanya melainkan ketika terlalu darurat.</p>
+
+        <p><strong>Dua jenis Waqaf Qabih:</strong></p>
+        <p>i. Waqaf di atas perkataan yang tidak difahami maknanya (kerana kalimah masih bergantung kepada apa yang selepasnya untuk lengkap makna).</p>
+        <p>ii. Waqaf di atas perkataan yang membawa kepada terpesong makna daripada yang dimaksudkan.</p>
+
+        <p style="margin-top:1rem;"><strong>Jika terpaksa berhenti (Idthirari)</strong> pada kalimah jenis ini — kerana kehabisan nafas atau sebab darurat lain — pembaca perlu mengulang semula bacaan bermula dari kalimah sebelumnya yang menepati maksud, bukan sekadar menyambung dari tempat berhenti tadi.</p>
+      </div></div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <span class="ar">صدق الله العظيم</span>
+  Disusun semula daripada nazam dan syarah Waqaf dan Ibtida' (ms. 142–154) &middot; Rujukan ayat mengikut terjemahan Malaysia.
+</footer>
+
+<script>
+  // Tab navigation
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const panels = document.querySelectorAll('.panel');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Accordion type cards
+  document.querySelectorAll('.type-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const card = head.parentElement;
+      const body = card.querySelector('.type-body');
+      const wasOpen = card.classList.contains('open');
+      // close siblings within same section for tidiness
+      card.parentElement.querySelectorAll('.type-card.open').forEach(c => {
+        if (c !== card) {
+          c.classList.remove('open');
+          c.querySelector('.type-body').style.maxHeight = null;
+        }
+      });
+      if (wasOpen) {
+        card.classList.remove('open');
+        body.style.maxHeight = null;
+      } else {
+        card.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Translation toggle
+  const toggleBtn = document.getElementById('toggleTranslationBtn');
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('hide-translation');
+    toggleBtn.textContent = document.body.classList.contains('hide-translation')
+      ? 'Tunjuk terjemahan'
+      : 'Sembunyi terjemahan';
+  });
+</script>
+
+<script src="nav.js"></script>
+</body>
+</html>

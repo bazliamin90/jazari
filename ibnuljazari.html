@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ابن الجزري — Biodata al-Imam Ibnu al-Jazari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment: #F2E9D8;
+    --parchment-deep: #E8DBC0;
+    --ink: #211C14;
+    --ink-soft: #4A4034;
+    --teal-deep: #0D3B36;
+    --teal: #17564C;
+    --teal-pale: #DCE7E1;
+    --gold: #A8823C;
+    --gold-light: #D4B76A;
+    --maroon: #7A2430;
+    --maroon-pale: #F0DCDC;
+    --shadow: rgba(20, 15, 5, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--parchment);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(168,130,60,0.06), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(23,86,76,0.06), transparent 40%);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    line-height: 1.7;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position: relative;
+    padding: 1.7rem 1.5rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--teal-deep), var(--teal) 130%);
+    color: var(--parchment);
+    overflow: hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg, rgba(212,183,106,0.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:.68rem;
+    color: var(--gold-light);
+    margin-bottom: .55rem;
+  }
+  .arabic-title{
+    font-family:'Amiri', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    direction: rtl;
+    margin: 0 0 .3rem;
+    color:#fff;
+  }
+  .latin-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: var(--parchment);
+    letter-spacing:.02em;
+    margin:0;
+  }
+  .subline{
+    max-width: 580px;
+    margin: .8rem auto 0;
+    font-size: .85rem;
+    color: rgba(242,233,216,0.78);
+  }
+
+  /* ===== Nav ===== */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(168,130,60,0.4);
+  }
+  .nav-inner{
+    max-width: 920px; margin:0 auto;
+    display:flex; gap: .25rem;
+    overflow-x:auto;
+    padding: .3rem .5rem;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .nav-inner::-webkit-scrollbar{ display:none; }
+  .nav-btn{
+    font-family:'Jost', sans-serif;
+    font-size:.78rem;
+    letter-spacing:.05em;
+    white-space:nowrap;
+    background:none; border:none; cursor:pointer;
+    color: var(--ink-soft);
+    padding: .8rem .9rem;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-btn:hover{ color: var(--teal-deep); }
+  .nav-btn.active{
+    color: var(--maroon);
+    border-bottom-color: var(--maroon);
+    font-weight: 600;
+  }
+
+  main{ max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+  section.panel{ display:none; }
+  section.panel.active{ display:block; animation: fadein .35s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  h2.section-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin: 0 0 .3rem;
+    display:flex; align-items:baseline; gap:.6rem;
+  }
+  h2.section-title .ar{
+    font-family:'Amiri', serif;
+    font-size:1.3rem;
+    color: var(--gold);
+    direction: rtl;
+  }
+  .section-intro{ color: var(--ink-soft); margin: 0 0 2rem; font-size: .95rem; }
+
+  h3.sub-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin: 2.2rem 0 .6rem;
+  }
+
+  /* ===== Definition rows ===== */
+  .def-grid{
+    display:grid; grid-template-columns: 140px 1fr;
+    gap:.5rem 1rem;
+    margin: 1.2rem 0 1.8rem;
+    font-size:.95rem;
+    background:#fbf6ea;
+    border:1px solid rgba(168,130,60,0.35);
+    padding: 1.2rem 1.4rem;
+  }
+  .def-label{
+    font-family:'Jost', sans-serif;
+    font-size:.75rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color: var(--gold);
+    padding-top:.15rem;
+  }
+
+  /* ===== word grid (name lists) ===== */
+  .word-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: .7rem;
+    margin: 1rem 0 1.8rem;
+  }
+  .word-card{
+    background:#fbf6ea; border:1px solid rgba(168,130,60,0.4);
+    padding: .9rem 1rem;
+  }
+  .word-card .wc-label{
+    font-family:'Jost', sans-serif; font-size:.65rem; letter-spacing:.06em;
+    text-transform:uppercase; color: var(--gold); margin-bottom:.4rem;
+  }
+  .word-card .wc-name{ font-size:.95rem; color: var(--ink); }
+
+  /* ===== Numbered rule list ===== */
+  .rule-list{ list-style:none; margin:0 0 1rem; padding:0; }
+  .rule-item{
+    display:flex; gap: .9rem;
+    padding: .85rem 0;
+    border-bottom: 1px dashed rgba(168,130,60,0.35);
+  }
+  .rule-item:last-child{ border-bottom:none; }
+  .rule-badge{
+    font-family:'Cormorant Garamond', serif; font-weight:700;
+    color: var(--gold); font-size:1.2rem;
+    min-width: 1.6rem; text-align:center;
+    padding-top:.1rem;
+  }
+  .rule-text{ flex:1; }
+  .rule-text .rt-title{ font-weight:600; color: var(--ink); }
+  .rule-text .rt-note{ font-size:.85rem; color: var(--ink-soft); margin-top:.2rem; }
+
+  /* ===== Quote block ===== */
+  .quote-block{
+    background: var(--teal-pale);
+    border-inline-start: 4px solid var(--teal);
+    padding: 1rem 1.3rem;
+    margin: 1rem 0 1.3rem;
+    font-size: .93rem;
+    color: var(--teal-deep);
+  }
+
+  /* ===== Timeline ===== */
+  .timeline{ position:relative; margin: 1.5rem 0 1rem; padding-left: 1.6rem; }
+  .timeline::before{
+    content:""; position:absolute; left:.32rem; top:.4rem; bottom:.4rem;
+    width:2px; background: linear-gradient(var(--gold-light), var(--teal));
+  }
+  .tl-item{ position:relative; padding-bottom: 1.8rem; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-1.6rem; top:.25rem;
+    width:.7rem; height:.7rem; border-radius:50%;
+    background: var(--gold); border:2px solid #fbf6ea; box-shadow:0 0 0 2px var(--gold);
+  }
+  .tl-year{
+    font-family:'Cormorant Garamond', serif; font-weight:700; font-size:1.15rem;
+    color: var(--teal-deep); margin-bottom:.15rem;
+  }
+  .tl-desc{ font-size:.92rem; color: var(--ink-soft); }
+
+  footer{
+    text-align:center; padding: 2.5rem 1.5rem 3rem;
+    font-family:'Jost', sans-serif; font-size:.78rem;
+    color: var(--ink-soft);
+    border-top: 1px solid rgba(168,130,60,0.4);
+  }
+  footer .ar{ font-family:'Amiri', serif; direction:rtl; display:block; font-size:1.1rem; color: var(--gold); margin-bottom:.5rem; }
+
+  ::selection{ background: var(--gold-light); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Biodata · Ulama Qiraat &amp; Tajwid</div>
+  <h1 class="arabic-title">الإمام ابن الجزري</h1>
+  <p class="latin-title">Al-Imam Ibnu al-Jazari</p>
+  <p class="subline">Al-Hafiz al-Muqri' Syamsuddin Abu al-Khair Muhammad bin Muhammad bin Ali bin Yusuf ad-Dimasyqi as-Syafie — pengarang matan tajwid yang menjadi rujukan utama dunia Islam.</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" data-target="panel-biodata">Biodata</button>
+    <button class="nav-btn" data-target="panel-riwayat">Riwayat Hidup</button>
+    <button class="nav-btn" data-target="panel-guru">Guru &amp; Ijazah</button>
+    <button class="nav-btn" data-target="panel-karya">Karya &amp; Wafat</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ BIODATA ============ -->
+  <section id="panel-biodata" class="panel active">
+    <h2 class="section-title">Biodata <span class="ar">ترجمة</span></h2>
+    <p class="section-intro">Nama, kelahiran, dan zaman kecil beliau di Damsyiq.</p>
+
+    <div class="def-grid">
+      <div class="def-label">Nama Penuh</div>
+      <div>Al-Hafiz al-Muqri' Syamsuddin Abu al-Khair Muhammad bin Muhammad bin Ali bin Yusuf ad-Dimasyqi as-Syafie</div>
+      <div class="def-label">Gelaran</div>
+      <div>Ibnu al-Jazari</div>
+      <div class="def-label">Mazhab</div>
+      <div>As-Syafie</div>
+      <div class="def-label">Tempat Lahir</div>
+      <div>Damsyiq (Damsyik)</div>
+      <div class="def-label">Tarikh Lahir</div>
+      <div>Malam Sabtu, 25 Ramadhan 751H</div>
+    </div>
+
+    <p>Beliau membesar di Damsyiq dan berjaya menyempurnakan hafazan al-Qur'an pada usia 13 tahun. Pada usia 14 tahun, beliau telah dilantik menjadi imam solat bagi penduduk sekitarnya — satu pencapaian awal yang menunjukkan ketinggian ilmu dan kefahaman beliau sejak kecil.</p>
+
+    <p>Pada usia 15 tahun, beliau mula bertalaqqi qiraat secara <em>ifrad</em> (satu persatu, riwayat demi riwayat) bersama tiga orang guru:</p>
+
+    <div class="word-grid">
+      <div class="word-card"><div class="wc-label">Guru 1</div><div class="wc-name">Syeikh Abd Wahab bin as-Sallar</div></div>
+      <div class="word-card"><div class="wc-label">Guru 2</div><div class="wc-name">Syeikh Ahmad bin Ibrahim as-Shohhan</div></div>
+      <div class="word-card"><div class="wc-label">Guru 3</div><div class="wc-name">Syeikh Ahmad bin Rajab</div></div>
+    </div>
+  </section>
+
+  <!-- ============ RIWAYAT HIDUP ============ -->
+  <section id="panel-riwayat" class="panel">
+    <h2 class="section-title">Riwayat Hidup <span class="ar">سيرة حياته</span></h2>
+    <p class="section-intro">Perjalanan hidup beliau secara ringkas, dari kelahiran hingga kewafatan.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-year">751 H</div>
+        <div class="tl-desc">Dilahirkan di Damsyiq pada malam Sabtu, 25 Ramadhan.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-year">Usia 13 tahun</div>
+        <div class="tl-desc">Selesai menghafal al-Qur'an sepenuhnya.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-year">Usia 14 tahun</div>
+        <div class="tl-desc">Dilantik menjadi imam solat bagi penduduk sekitar Damsyiq.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-year">Usia 15 tahun</div>
+        <div class="tl-desc">Mula bertalaqqi qiraat secara ifrad bersama tiga guru di Damsyiq.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-year">Sepanjang hayat</div>
+        <div class="tl-desc">Kerap menunaikan haji dan melakukan rehlah ilmu ke Mesir, bertemu serta bertalaqqi al-Qur'an dengan imam-imam besar di sana.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-year">833 H</div>
+        <div class="tl-desc">Wafat di Syiraz pada hari Jumaat, 5 Rabi'ul Awwal, ketika berusia 82 tahun.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GURU & IJAZAH ============ -->
+  <section id="panel-guru" class="panel">
+    <h2 class="section-title">Guru &amp; Ijazah <span class="ar">شيوخه وإجازاته</span></h2>
+    <p class="section-intro">Guru-guru beliau dari Mesir, serta keizinan berfatwa yang diperoleh daripada tiga tokoh imam terkenal.</p>
+
+    <h3 class="sub-title">Guru-guru dari Mesir</h3>
+    <p>Sepanjang hayat beliau, beliau kerap menunaikan haji dan melakukan rehlah ke negara Mesir. Setiap kali itulah beliau akan bertemu dengan imam-imam besar dalam bidang al-Qur'an dan bertalaqqi al-Qur'an dengan mereka.</p>
+
+    <ol class="rule-list">
+      <li class="rule-item"><span class="rule-badge">1</span><div class="rule-text"><span class="rt-title">Syeikh Abu Bakr Abdullah bin Jundiy</span></div></li>
+      <li class="rule-item"><span class="rule-badge">2</span><div class="rule-text"><span class="rt-title">Syeikh Abi Abdullah Muhammad bin as-Sooigh</span></div></li>
+      <li class="rule-item"><span class="rule-badge">3</span><div class="rule-text"><span class="rt-title">Syeikh Abu Muhammad 'Abdurrahman bin al-Baghdadi</span></div></li>
+      <li class="rule-item"><span class="rule-badge">4</span><div class="rule-text"><span class="rt-title">Syeikh Qodhi Abu Yusuf Ahmad bin al-Husain al-Kafriy al-Hanafi</span></div></li>
+      <li class="rule-item"><span class="rule-badge">5</span><div class="rule-text"><span class="rt-title">Syeikh Abd Wahab al-Qurawiey</span></div></li>
+    </ol>
+
+    <h3 class="sub-title">Keizinan Memberi Fatwa</h3>
+    <p>Beliau diberi keizinan untuk memberi fatwa oleh tiga tokoh imam terkenal iaitu:</p>
+
+    <ol class="rule-list">
+      <li class="rule-item"><span class="rule-badge">1</span><div class="rule-text"><span class="rt-title">Syeikh Abu al-Fida' bin Kathir</span></div></li>
+      <li class="rule-item"><span class="rule-badge">2</span><div class="rule-text"><span class="rt-title">Syeikh Dhiyauddin al-Qurawiey</span></div></li>
+      <li class="rule-item"><span class="rule-badge">3</span><div class="rule-text"><span class="rt-title">Syeikh al-Islam Sirajuddin al-Balqiniey</span></div></li>
+    </ol>
+
+    <div class="quote-block">
+      Selain menekuni ilmu al-Qur'an, beliau juga menekuni ilmu hadis dan mahir padanya. Beliau menubuhkan sebuah madrasah yang dinamakan Darul Qur'an, sebagai tempat beliau menyebarkan ilmu al-Qur'an.
+    </div>
+  </section>
+
+  <!-- ============ KARYA & WAFAT ============ -->
+  <section id="panel-karya" class="panel">
+    <h2 class="section-title">Karya &amp; Wafat <span class="ar">مؤلفاته ووفاته</span></h2>
+    <p class="section-intro">Antara kitab karangan beliau yang menjadi rujukan sehingga kini, serta catatan kewafatan beliau.</p>
+
+    <ol class="rule-list">
+      <li class="rule-item"><span class="rule-badge">1</span><div class="rule-text"><span class="rt-title">An-Nashru fi al-Qiraat al-'Asyr</span></div></li>
+      <li class="rule-item"><span class="rule-badge">2</span><div class="rule-text"><span class="rt-title">Ghoyah an-Nihayat fi Thobaqat al-Qurra'</span></div></li>
+      <li class="rule-item"><span class="rule-badge">3</span><div class="rule-text"><span class="rt-title">Al-Tamhid fi Ilmi at-Tajwid</span></div></li>
+      <li class="rule-item"><span class="rule-badge">4</span><div class="rule-text"><span class="rt-title">Al-Jauharah fi an-Nahwi</span></div></li>
+      <li class="rule-item"><span class="rule-badge">5</span><div class="rule-text"><span class="rt-title">Tahbir at-Taisir al-Qiraat al-'Asyr</span></div></li>
+      <li class="rule-item"><span class="rule-badge">6</span><div class="rule-text"><span class="rt-title">Taqrib an-Nashr fi al-Qiraat al-'Asyr</span></div></li>
+      <li class="rule-item">
+        <span class="rule-badge">7</span>
+        <div class="rule-text">
+          <span class="rt-title">Al-Hisnu al-Hashim fi Kalam Sayyidul Mursalin</span>
+          <div class="rt-note">Serta banyak lagi kitab-kitab karangan beliau yang tidak dituliskan di sini.</div>
+        </div>
+      </li>
+    </ol>
+
+    <h3 class="sub-title">Kewafatan</h3>
+    <div class="def-grid">
+      <div class="def-label">Tarikh Wafat</div>
+      <div>Hari Jumaat, 5 Rabi'ul Awwal, 833 Hijrah</div>
+      <div class="def-label">Tempat Wafat</div>
+      <div>Syiraz</div>
+      <div class="def-label">Usia</div>
+      <div>82 tahun</div>
+      <div class="def-label">Tempat Disemadikan</div>
+      <div>Darul Qur'an — madrasah yang diasaskannya sendiri</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="ar">رحمه الله رحمة واسعة</span>
+  Disusun semula daripada Biodata al-Imam Ibnu al-Jazari (ms. 1–2).
+</footer>
+
+<script>
+  // Tab navigation
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const panels = document.querySelectorAll('.panel');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

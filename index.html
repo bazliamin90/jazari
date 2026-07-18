@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hukum Ra'</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment: #F2E9D8;
+    --parchment-deep: #E8DBC0;
+    --ink: #211C14;
+    --ink-soft: #4A4034;
+    --teal-deep: #0D3B36;
+    --teal: #17564C;
+    --teal-pale: #DCE7E1;
+    --gold: #A8823C;
+    --gold-light: #D4B76A;
+    --maroon: #7A2430;
+    --maroon-pale: #F0DCDC;
+    --shadow: rgba(20, 15, 5, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--parchment);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(168,130,60,0.06), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(23,86,76,0.06), transparent 40%);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    line-height: 1.7;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position: relative;
+    padding: 1.7rem 1.5rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--teal-deep), var(--teal) 130%);
+    color: var(--parchment);
+    overflow: hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg, rgba(212,183,106,0.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:.68rem;
+    color: var(--gold-light);
+    margin-bottom: .55rem;
+  }
+  .arabic-title{
+    font-family:'Amiri', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    direction: rtl;
+    margin: 0 0 .3rem;
+    color:#fff;
+  }
+  .latin-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: var(--parchment);
+    letter-spacing:.02em;
+    margin:0;
+  }
+  .subline{
+    max-width: 580px;
+    margin: .8rem auto 0;
+    font-size: .85rem;
+    color: rgba(242,233,216,0.78);
+  }
+
+  /* ===== Nav ===== */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(168,130,60,0.4);
+  }
+  .nav-inner{
+    max-width: 940px; margin:0 auto;
+    display:flex; gap: .25rem;
+    overflow-x:auto;
+    padding: .3rem .5rem;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .nav-inner::-webkit-scrollbar{ display:none; }
+  .nav-btn{
+    font-family:'Jost', sans-serif;
+    font-size:.78rem;
+    letter-spacing:.05em;
+    white-space:nowrap;
+    background:none; border:none; cursor:pointer;
+    color: var(--ink-soft);
+    padding: .8rem .9rem;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-btn:hover{ color: var(--teal-deep); }
+  .nav-btn.active{
+    color: var(--maroon);
+    border-bottom-color: var(--maroon);
+    font-weight: 600;
+  }
+
+  main{ max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+  section.panel{ display:none; }
+  section.panel.active{ display:block; animation: fadein .35s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  h2.section-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin: 0 0 .3rem;
+    display:flex; align-items:baseline; gap:.6rem;
+  }
+  h2.section-title .ar{
+    font-family:'Amiri', serif;
+    font-size:1.3rem;
+    color: var(--gold);
+    direction: rtl;
+  }
+  .section-intro{ color: var(--ink-soft); margin: 0 0 2rem; font-size: .95rem; }
+
+  h3.sub-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin: 2.2rem 0 .6rem;
+  }
+
+  /* ===== Verse (bait) cards ===== */
+  .bait{
+    position: relative;
+    margin: 0 0 1.6rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+    background: #fbf6ea;
+    border: 1px solid rgba(168,130,60,0.35);
+  }
+  .bait-number{
+    font-family:'Jost', sans-serif;
+    font-size:.7rem;
+    letter-spacing:.15em;
+    color: var(--gold);
+    text-transform:uppercase;
+    margin-bottom:.5rem;
+  }
+  .bait-arabic{
+    font-family:'Amiri', serif;
+    direction: rtl;
+    text-align: center;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    color: var(--ink);
+    line-height: 2.1;
+    margin-bottom: 1rem;
+  }
+  .bait-translation{
+    font-size: .93rem;
+    color: var(--ink-soft);
+    border-top: 1px dashed rgba(168,130,60,0.5);
+    padding-top: .9rem;
+  }
+
+  /* ===== Toggle control ===== */
+  .toggle-row{ display:flex; justify-content:flex-end; margin-bottom: 1rem; }
+  .toggle-btn{
+    font-family:'Jost', sans-serif; font-size:.75rem; letter-spacing:.05em;
+    background: none; border: 1px solid var(--teal); color: var(--teal-deep);
+    padding:.4rem .8rem; cursor:pointer; text-transform: uppercase;
+  }
+  .toggle-btn:hover{ background: var(--teal-pale); }
+  body.hide-translation .bait-translation{ display:none; }
+
+  /* ===== Quote block (ulama citations) ===== */
+  .quote-block{
+    background: var(--teal-pale);
+    border-inline-start: 4px solid var(--teal);
+    padding: 1rem 1.3rem;
+    margin: 1rem 0 1.3rem;
+    font-style: italic;
+    color: var(--teal-deep);
+    font-size: .95rem;
+  }
+  .quote-cite{
+    display:block; margin-top:.5rem; font-style:normal;
+    font-family:'Jost', sans-serif; font-size:.72rem; letter-spacing:.05em;
+    text-transform:uppercase; color: var(--teal);
+  }
+
+  /* ===== Definition rows ===== */
+  .def-grid{
+    display:grid; grid-template-columns: 130px 1fr;
+    gap:.4rem 1rem;
+    margin: 1.2rem 0 1.8rem;
+    font-size:.95rem;
+  }
+  .def-label{
+    font-family:'Jost', sans-serif;
+    font-size:.75rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color: var(--gold);
+    padding-top:.15rem;
+  }
+
+  /* ===== 4-part overview grid ===== */
+  .four-grid{
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap: .9rem;
+    margin: 1.5rem 0 2.2rem;
+  }
+  @media (max-width:560px){ .four-grid{ grid-template-columns:1fr; } }
+  .four-card{
+    padding: 1rem 1.1rem;
+    background: var(--teal-deep);
+    color: var(--parchment);
+  }
+  .four-card .fc-num{ font-family:'Cormorant Garamond', serif; font-weight:700; color: var(--gold-light); font-size:1.3rem; margin-bottom:.2rem; }
+  .four-card .fc-latin{ font-family:'Lora', serif; font-size:.95rem; line-height:1.4; }
+
+  /* ===== Type cards (accordion) ===== */
+  .type-card{
+    border: 1px solid rgba(168,130,60,0.4);
+    margin-bottom: .9rem;
+    background: #fbf6ea;
+    overflow:hidden;
+  }
+  .type-head{
+    display:flex; align-items:center; gap:.9rem;
+    width:100%; text-align:left;
+    background:none; border:none; cursor:pointer;
+    padding: 1rem 1.3rem;
+    font-family:'Lora', serif;
+    color: var(--ink);
+  }
+  .type-num{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700; font-size:1.5rem;
+    color: var(--gold);
+    min-width: 2ch;
+  }
+  .type-name-wrap{ flex:1; }
+  .type-name-latin{ font-weight:600; font-size:1.05rem; }
+  .type-name-arabic{ font-family:'Amiri', serif; direction:rtl; color: var(--ink-soft); font-size:.95rem; }
+  .type-chevron{
+    font-family:'Jost', sans-serif;
+    color: var(--teal);
+    transition: transform .25s;
+    font-size: 1rem;
+  }
+  .type-card.open .type-chevron{ transform: rotate(45deg); }
+  .type-body{
+    max-height:0; overflow:hidden;
+    transition: max-height .4s ease;
+    padding: 0 1.3rem;
+  }
+  .type-card.open .type-body{ padding-bottom: 1.3rem; }
+  .type-body-inner{ font-size:.93rem; color: var(--ink-soft); }
+  .type-body-inner p{ margin: 0 0 .8rem; }
+  .type-body-inner strong{ color: var(--ink); }
+  .hukum-tag{
+    display:inline-block;
+    font-family:'Jost', sans-serif;
+    font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;
+    background: var(--teal-pale); color: var(--teal-deep);
+    padding: .2rem .6rem; margin-bottom:.7rem;
+  }
+  .type-card[data-weight="nipis"] .hukum-tag{ background: var(--maroon-pale); color: var(--maroon); }
+
+  /* ===== Numbered rule list ===== */
+  .rule-list{ list-style:none; margin:0 0 1rem; padding:0; }
+  .rule-item{
+    display:flex; gap: .9rem;
+    padding: .85rem 0;
+    border-bottom: 1px dashed rgba(168,130,60,0.35);
+  }
+  .rule-item:last-child{ border-bottom:none; }
+  .rule-badge{
+    font-family:'Cormorant Garamond', serif; font-weight:700;
+    color: var(--gold); font-size:1.2rem;
+    min-width: 1.6rem; text-align:center;
+    padding-top:.1rem;
+  }
+  .rule-text{ flex:1; }
+  .rule-examples{ margin-top:.4rem; }
+  .ex-chip{
+    display:inline-block;
+    font-family:'Amiri', serif; direction:rtl;
+    font-size:1.05rem;
+    background: var(--teal-pale); color: var(--teal-deep);
+    padding:.25rem .7rem; margin: .2rem .3rem .2rem 0;
+  }
+  .peringatan-box{
+    background: var(--maroon-pale);
+    border-inline-start: 4px solid var(--maroon);
+    padding: 1rem 1.3rem;
+    margin-top: 1.2rem;
+  }
+  .peringatan-box .pk-title{
+    font-family:'Jost', sans-serif; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color: var(--maroon); margin-bottom:.6rem;
+  }
+  .peringatan-box ol{ margin:0; padding-inline-start: 1.2rem; font-size:.9rem; color: var(--ink-soft); }
+  .peringatan-box li{ margin-bottom:.6rem; }
+  .peringatan-box li:last-child{ margin-bottom:0; }
+
+  /* ===== Khilaf (scholarly dispute) cards ===== */
+  .khilaf-card{
+    background:#fbf6ea; border:1px solid rgba(168,130,60,0.4);
+    margin-bottom: 1.1rem; padding: 1.2rem 1.4rem;
+  }
+  .khilaf-head{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:.6rem; }
+  .khilaf-word{ font-family:'Amiri', serif; direction:rtl; font-size:1.6rem; color: var(--teal-deep); }
+  .khilaf-loc{
+    font-family:'Jost', sans-serif; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase;
+    color: var(--gold);
+  }
+  .view-pair{ display:grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .8rem 0; }
+  @media (max-width:600px){ .view-pair{ grid-template-columns:1fr; } }
+  .view-col{ padding: .8rem .9rem; background: var(--teal-pale); font-size:.88rem; color: var(--ink-soft); }
+  .view-col .vc-title{ font-family:'Jost', sans-serif; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color: var(--teal-deep); margin-bottom:.4rem; display:block; }
+  .rajih-tag{
+    display:inline-block; margin-top:.6rem;
+    font-family:'Jost', sans-serif; font-size:.7rem; letter-spacing:.05em; text-transform:uppercase;
+    background: var(--gold); color:#fff; padding:.25rem .6rem;
+  }
+
+  footer{
+    text-align:center; padding: 2.5rem 1.5rem 3rem;
+    font-family:'Jost', sans-serif; font-size:.78rem;
+    color: var(--ink-soft);
+    border-top: 1px solid rgba(168,130,60,0.4);
+  }
+  footer .ar{ font-family:'Amiri', serif; direction:rtl; display:block; font-size:1.1rem; color: var(--gold); margin-bottom:.5rem; }
+
+  ::selection{ background: var(--gold-light); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Matan &amp; Syarah · Tajwid al-Qur'an</div>
+  <h1 class="arabic-title">باب الراءات</h1>
+  <p class="latin-title">Hukum Huruf Ra'</p>
+  <p class="subline">Bait 41–43 berserta syarahnya — bila huruf ra' dibaca tebal (tafkhim) dan bila dibaca nipis (tarqiq), termasuk kalimah-kalimah yang menjadi tempat khilaf ulama'.</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" data-target="panel-matan">Matan</button>
+    <button class="nav-btn" data-target="panel-pembahagian">Pembahagian</button>
+    <button class="nav-btn" data-target="panel-tebal">Tebal Ittifaq</button>
+    <button class="nav-btn" data-target="panel-nipis">Nipis Ittifaq</button>
+    <button class="nav-btn" data-target="panel-khilaf">Kalimah Khilaf</button>
+    <button class="nav-btn" data-target="panel-kesimpulan">Kesimpulan</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ MATAN ============ -->
+  <section id="panel-matan" class="panel active">
+    <h2 class="section-title">Matan <span class="ar">المتن</span></h2>
+    <p class="section-intro">Tiga bait yang membuka perbahasan tentang tarqiq dan tafkhim huruf ra'.</p>
+
+    <div class="toggle-row"><button class="toggle-btn" id="toggleTranslationBtn">Sembunyi terjemahan</button></div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 41</div>
+      <div class="bait-arabic">وَرَقِّقِ الرَّاءَ إِذَا مَا كُسِرَتْ &nbsp;&nbsp;❋❋&nbsp;&nbsp; كَذَاكَ بَعْدَ الْكَسْرِ حَيْثُ سَكَنَتْ</div>
+      <div class="bait-translation">Dan bacalah huruf ra' (ر) dengan tarqiq apabila ia berada dalam keadaan kasrah. Begitu juga apabila ra' (ر) yang disukunkan itu berada selepas huruf yang berbaris kasrah.</div>
+    </div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 42</div>
+      <div class="bait-arabic">إِنْ لَمْ تَكُنْ مِنْ قَبْلِ حَرْفِ اسْتِعْلَا &nbsp;&nbsp;❋❋&nbsp;&nbsp; أَوْ كَانَتِ الْكَسْرَةُ لَيْسَتْ أَصْلَا</div>
+      <div class="bait-translation">Selagimana huruf ra' (ر) tidak berada sebelum huruf Isti'la' ataupun kasrahnya bukanlah kasrah yang asli.</div>
+    </div>
+
+    <div class="bait">
+      <div class="bait-number">Bait 43</div>
+      <div class="bait-arabic">وَالْخُلْفُ فِي فِرْقٍ لِكَسْرٍ يُوجَدُ &nbsp;&nbsp;❋❋&nbsp;&nbsp; وَأَخْفِ تَكْرِيرًا إِذَا تُشَدَّدُ</div>
+      <div class="bait-translation">Dan ada perselisihan pandangan ulama' pada lafaz (فِرْقٍ), adakah dibaca tafkhim atau tarqiq kerana terdapat kasrah asli pada huruf sebelum ra' (ر) yang sukun. Dan ringankanlah Takrir (getar) apabila ra' (ر) bertasydid.</div>
+    </div>
+  </section>
+
+  <!-- ============ PEMBAHAGIAN ============ -->
+  <section id="panel-pembahagian" class="panel">
+    <h2 class="section-title">Hukum Huruf Ra' <span class="ar">حكم الراء</span></h2>
+    <p class="section-intro">Huraian ringkas terhadap makna nazam di atas.</p>
+
+    <p>Jumhur ulama' berpandangan bahawa hukum asal ra' (ر) adalah tebal (tafkhim).</p>
+
+    <div class="quote-block">
+      Ketahuilah, sesungguhnya huruf ra' (ر) asalnya adalah tebal selama mana ianya tidak berbaris di bawah. Apabila ra' (ر) berbaris bawah, maka ia berubah menjadi nipis.
+      <span class="quote-cite">— Makki bin Abi Talib al-Qiisi</span>
+    </div>
+
+    <h3 class="sub-title">Pembahagian Huruf Ra' Berdasarkan Tebal dan Nipis</h3>
+    <p>Huruf ra' (ر) berdasarkan tebal dan nipis terbahagi kepada empat bahagian:</p>
+
+    <div class="four-grid">
+      <div class="four-card"><div class="fc-num">1</div><div class="fc-latin">Dibaca tebal secara ittifaq ulama'</div></div>
+      <div class="four-card"><div class="fc-num">2</div><div class="fc-latin">Dibaca nipis secara ittifaq ulama'</div></div>
+      <div class="four-card"><div class="fc-num">3</div><div class="fc-latin">Harus tebal atau nipis, tebal lebih utama</div></div>
+      <div class="four-card"><div class="fc-num">4</div><div class="fc-latin">Harus nipis atau tebal, nipis lebih utama</div></div>
+    </div>
+
+    <p style="font-size:.9rem; color:var(--ink-soft);">Bahagian 1 dan 2 dihuraikan pada tab <strong>"Tebal Ittifaq"</strong> dan <strong>"Nipis Ittifaq"</strong>; bahagian 3 dan 4 — iaitu kalimah-kalimah yang menjadi tempat khilaf ulama' — dihuraikan pada tab <strong>"Kalimah Khilaf"</strong>.</p>
+  </section>
+
+  <!-- ============ TEBAL ITTIFAQ ============ -->
+  <section id="panel-tebal" class="panel">
+    <h2 class="section-title">Tebal Ittifaq <span class="ar">التفخيم اتفاقًا</span></h2>
+    <p class="section-intro">Sepuluh keadaan yang disepakati ulama' bahawa ra' (ر) dibaca tebal (tafkhim).</p>
+
+    <ol class="rule-list">
+      <li class="rule-item">
+        <span class="rule-badge">1</span>
+        <div class="rule-text">
+          Ra' berbaris atas (fathah) di awal kalimah, di tengah kalimah, atau di akhir kalimah ketika bacaan wasal.
+          <div class="rule-examples">
+            <span class="ex-chip">رَبَّنَا</span>
+            <span class="ex-chip">غَرَبَتْ</span>
+            <span class="ex-chip">أَلَمْ تَرَ إِلَىٰ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">2</span>
+        <div class="rule-text">
+          Ra' berbaris depan (dhommah) di awal kalimah, di tengah kalimah, atau di akhir kalimah ketika bacaan wasal.
+          <div class="rule-examples">
+            <span class="ex-chip">رُسُلٌ</span>
+            <span class="ex-chip">يُمَارُونَ</span>
+            <span class="ex-chip">وَٱنشَقَّ ٱلْقَمَرُ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">3</span>
+        <div class="rule-text">
+          Ra' sukun yang sukunnya asli, dan huruf sebelum ra' berbaris atas — sama ada di tengah kalimah atau di akhir kalimah.
+          <div class="rule-examples">
+            <span class="ex-chip">تَرْمِيهِمْ</span>
+            <span class="ex-chip">فَلَا تَنْهَرْ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">4</span>
+        <div class="rule-text">
+          Ra' sukun yang sukunnya 'aridh sebab waqaf, dan huruf sebelumnya berbaris atas.
+          <div class="rule-examples"><span class="ex-chip">إِنَّهُ هُوَ ٱلْبَرُّ</span></div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">5</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya asli, dan huruf sebelumnya berbaris depan — sama ada di tengah kalimah atau di akhir kalimah.
+          <div class="rule-examples">
+            <span class="ex-chip">زُرْتُمْ</span>
+            <span class="ex-chip">فَٱهْجُرْ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">6</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya 'aridh sebab waqaf, dan huruf sebelumnya berbaris depan.
+          <div class="rule-examples"><span class="ex-chip">وَيُوَلُّونَ ٱلدُّبُرَ</span></div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">7</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya asli di tengah-tengah kalimah, huruf sebelumnya berbaris bawah yang asli, dan huruf selepasnya adalah huruf Isti'la' berbaris atas dalam satu kalimah. Syarat ini hanya terdapat pada 5 kalimah sahaja di dalam al-Qur'an.
+          <div class="rule-examples">
+            <span class="ex-chip">لَبِٱلْمِرْصَادِ</span>
+            <span class="ex-chip">مِرْصَادًا</span>
+            <span class="ex-chip">إِرْصَادًا</span>
+            <span class="ex-chip">فِرْقَةٍ</span>
+            <span class="ex-chip">قِرْطَاسٍ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">8</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya 'aridh sebab waqaf, huruf sebelumnya sakin, dan huruf sebelumnya lagi berbaris atas.
+          <div class="rule-examples">
+            <span class="ex-chip">وَٱلْفَجْرِ</span>
+            <span class="ex-chip">نَضِرَ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">9</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya 'aridh sebab waqaf, huruf sebelumnya sakin, dan huruf sebelumnya lagi berbaris depan.
+          <div class="rule-examples">
+            <span class="ex-chip">ٱلْعُسْرَ</span>
+            <span class="ex-chip">ٱلْيُسْرَ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">10</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya asli, datang selepas huruf berbaris bawah yang 'aridh — sama ada muttasil atau munfasil daripadanya — dengan syarat didahului hamzah wasal, dan ianya hanya terjadi pada fe'il sahaja.
+          <div class="rule-examples">
+            <span class="ex-chip">أَمِ ٱرْتَابُوا۟</span>
+            <span class="ex-chip">وَقُل رَّبِّ ٱرْحَمْهُمَا</span>
+            <span class="ex-chip">ٱرْكَعُوا۟</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="peringatan-box">
+      <div class="pk-title">Peringatan</div>
+      <ol>
+        <li>Apabila kita mewaqafkan bacaan pada keadaan-keadaan di atas dengan Raum, ketika itu ra' tidak lagi menjadi tebal, kerana Raum hukumnya seperti wasal.</li>
+        <li>Ditebalkan bacaan ra' pada kalimah 'ajam (bukan Arab). Contoh: <span class="ex-chip">عِمْرَانَ</span><span class="ex-chip">إِبْرَاهِيمَ</span><span class="ex-chip">إِسْرَائِيلَ</span></li>
+        <li>Ditebalkan bacaan ra' apabila ia berulang (bertasydid). Contoh: <span class="ex-chip">مِدْرَارًا</span><span class="ex-chip">إِسْرَارًا</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ NIPIS ITTIFAQ ============ -->
+  <section id="panel-nipis" class="panel">
+    <h2 class="section-title">Nipis Ittifaq <span class="ar">الترقيق اتفاقًا</span></h2>
+    <p class="section-intro">Enam keadaan yang disepakati ulama' bahawa ra' (ر) dibaca nipis (tarqiq).</p>
+
+    <ol class="rule-list">
+      <li class="rule-item">
+        <span class="rule-badge">1</span>
+        <div class="rule-text">
+          Selepas ra' datang alif imalah. Ini adalah satu-satunya imalah dalam al-Qur'an mengikut riwayat Imam Hafs r.a.
+          <div class="rule-examples"><span class="ex-chip">مَجْرِيهَا</span></div>
+          <p style="font-size:.85rem; margin-top:.4rem;">Daripada ayat: بِسْمِ ٱللَّهِ مَجْرِيهَا وَمُرْسَىٰهَا</p>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">2</span>
+        <div class="rule-text">
+          Ra' berbaris bawah (kasrah) di awal kalimah, di tengah kalimah, atau di akhir kalimah sekiranya dibaca dalam keadaan wasal sahaja.
+          <div class="rule-examples">
+            <span class="ex-chip">رِئَآءَ</span>
+            <span class="ex-chip">ٱلْمُفْتَرِينَ</span>
+            <span class="ex-chip">لَيْلَةِ ٱلْقَدْرِ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">3</span>
+        <div class="rule-text">
+          Ra' di tengah kalimah dengan 3 syarat: (a) ra' sakinah yang sukunnya asli, (b) huruf sebelumnya berbaris bawah yang asal, (c) huruf selepas ra' adalah huruf Istifal.
+          <div class="rule-examples">
+            <span class="ex-chip">فِرْعَوْنَ</span>
+            <span class="ex-chip">مِرْيَةٍ</span>
+            <span class="ex-chip">ٱلْفِرْدَوْسِ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">4</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya 'aridh sebab waqaf, huruf sebelumnya sakin yang muttasil, dan huruf sebelumnya lagi berbaris bawah.
+          <div class="rule-examples">
+            <span class="ex-chip">ٱلسِّحْرُ</span>
+            <span class="ex-chip">حِجْرٍ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">5</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya asli di akhir kalimah, huruf sebelum ra' berbaris bawah, sama ada selepas ra' (ketika wasal) huruf Istifal atau huruf Isti'la'.
+          <div class="rule-examples">
+            <span class="ex-chip">رَبِّ ٱغْفِرْ لِي</span>
+            <span class="ex-chip">وَلَا تُصَعِّرْ خَدَّكَ</span>
+          </div>
+        </div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">6</span>
+        <div class="rule-text">
+          Ra' sakinah yang sukunnya 'aridh sebab waqaf, dan huruf sebelum ra' cukup salah satu daripada 2 syarat: (a) ya' mad, (b) ya' lin.
+          <div class="rule-examples">
+            <span class="ex-chip">بَصِيرٌ</span>
+            <span class="ex-chip">قَدِيرٌ</span>
+            <span class="ex-chip">خَيْرٌ</span>
+            <span class="ex-chip">ضَيْرٌ</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="peringatan-box">
+      <div class="pk-title">Peringatan</div>
+      <ol>
+        <li>Apabila terletak ya' sakinah sebelum ra' sakinah, ianya akan menyebabkan ra' menjadi nipis tanpa perlu melihat kepada harakat sebelum ya' — huruf ya' ketika itu menjadi pengganti kepada baris bawah. Keadaan ini khusus kepada ya' sahaja dan tidak berlaku pada huruf waw.</li>
+        <li>Ra' sakinah di akhir kalimah ketika berhenti dibaca nipis apabila dalam keadaan wasal ia berbaris depan, dan kita waqafkannya dengan Raum — ketika itu ia menjadi tebal.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ KALIMAH KHILAF ============ -->
+  <section id="panel-khilaf" class="panel">
+    <h2 class="section-title">Kalimah Khilaf <span class="ar">مواضع الخلاف</span></h2>
+    <p class="section-intro">Beberapa kalimah tertentu di dalam al-Qur'an yang menjadi tempat perselisihan pandangan ulama' antara tebal dan nipis.</p>
+
+    <h3 class="sub-title">Harus tebal atau nipis — tebal lebih utama</h3>
+    <div class="khilaf-card">
+      <div class="khilaf-head">
+        <span class="khilaf-word">مِصْرَ</span>
+        <span class="khilaf-loc">4 tempat · tiada tanwin</span>
+      </div>
+      <p style="font-size:.9rem; color:var(--ink-soft); margin:0 0 .6rem;">Surah Yunus (10:87), Surah Yusuf (12:21 &amp; 12:99), Surah az-Zukhruf (43:51).</p>
+      <div class="view-pair">
+        <div class="view-col">
+          <span class="vc-title">Pandangan Nipis</span>
+          Berhujjah dengan sukun yang 'aridh ketika waqaf, tidak mengira keadaan ketika wasal.
+        </div>
+        <div class="view-col">
+          <span class="vc-title">Pandangan Tebal</span>
+          Imam Ibnu al-Jazari memilih pendapat ini kerana melihat kepada keadaan wasal dan beramal dengan hukum asal ra' berbaris atas — iaitu tebal ketika wasal.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Harus nipis atau tebal — nipis lebih utama</h3>
+
+    <div class="khilaf-card">
+      <div class="khilaf-head">
+        <span class="khilaf-word">وَنُذُرِ</span>
+        <span class="khilaf-loc">6 tempat · Surah al-Qomar</span>
+      </div>
+      <div class="view-pair">
+        <div class="view-col">
+          <span class="vc-title">Tarqiq</span>
+          Melihat kepada asalnya iaitu ya' yang dihazafkan, dan kepada wasal dengan ayat selepasnya — ketika wasal, kedua-dua kalimah ini menjadi tarqiq.
+        </div>
+        <div class="view-col">
+          <span class="vc-title">Tafkhim</span>
+          Tidak melihat kepada asal kalimah mahupun wasal dengan ayat selepasnya, tetapi melihat kepada keadaan 'aridh iaitu tafkhim.
+        </div>
+      </div>
+      <span class="rajih-tag">Rajih: Tarqiq</span>
+      <p style="font-size:.85rem; color:var(--ink-soft); margin-top:.7rem;">Dr Isa Ma'sarawi, bekas Syeikh Qurra' Mesir, berpendapat bacaan tafkhim adalah awla.</p>
+    </div>
+
+    <div class="khilaf-card">
+      <div class="khilaf-head">
+        <span class="khilaf-word">يَسْرِ</span>
+        <span class="khilaf-loc">Surah al-Fajr</span>
+      </div>
+      <div class="view-pair">
+        <div class="view-col">
+          <span class="vc-title">Tarqiq</span>
+          Melihat kepada asalnya iaitu ya' yang dihazafkan, dan kepada wasal dengan ayat selepasnya — ketika wasal, kedua-dua kalimah ini menjadi tarqiq.
+        </div>
+        <div class="view-col">
+          <span class="vc-title">Tafkhim</span>
+          Tidak melihat kepada asal kalimah mahupun wasal dengan ayat selepasnya, tetapi melihat kepada keadaan 'aridh iaitu tafkhim.
+        </div>
+      </div>
+      <span class="rajih-tag">Rajih: Tarqiq</span>
+    </div>
+
+    <div class="khilaf-card">
+      <div class="khilaf-head">
+        <span class="khilaf-word">أَنْ أَسْرِ</span>
+        <span class="khilaf-loc">2 tempat · Surah Thoha</span>
+      </div>
+      <div class="view-pair">
+        <div class="view-col">
+          <span class="vc-title">Tarqiq</span>
+          Melihat kepada asal kalimah iaitu ya' yang dihazafkan. Kalimah ini adalah fe'il amar yang mabni dengan hazaf huruf 'illah iaitu ya'.
+        </div>
+        <div class="view-col">
+          <span class="vc-title">Tafkhim</span>
+          Tidak melihat kepada wasal atau asal kalimah, tetapi melihat kepada keadaan 'aridh.
+        </div>
+      </div>
+      <div class="quote-block" style="margin-top:.8rem;">
+        Dihazafkan ya' kerana mabni, maka kekallah tarqiq pada kalimah ini sebagai tanda bagi asal kalimah.
+        <span class="quote-cite">— Al-Imam Ibnu al-Jazari</span>
+      </div>
+    </div>
+
+    <div class="khilaf-card">
+      <div class="khilaf-head">
+        <span class="khilaf-word">ٱلْقِطْرِ</span>
+        <span class="khilaf-loc">Surah Saba'</span>
+      </div>
+      <div class="view-pair">
+        <div class="view-col">
+          <span class="vc-title">Tarqiq</span>
+          Melihat kepada keadaan tarqiq ketika wasal.
+        </div>
+        <div class="view-col">
+          <span class="vc-title">Tafkhim</span>
+          Melihat kepada keadaan 'aridh.
+        </div>
+      </div>
+    </div>
+
+    <div class="khilaf-card">
+      <div class="khilaf-head">
+        <span class="khilaf-word">فِرْقٍ</span>
+        <span class="khilaf-loc">Surah asy-Syu'ara'</span>
+      </div>
+      <div class="quote-block">
+        Para ulama' berselisih pandangan pada tafkhim ra' pada kalimah (فِرْقٍ). Sesetengah mereka membacanya dengan tafkhim kerana melihat huruf Isti'la' selepasnya. Sesetengah mereka membacanya dengan tarqiq kerana kasrah pada huruf Isti'la' itu — kerana huruf Isti'la' berkurang kekuatan tafkhimnya disebabkan kasrah, ataupun kerana kasrah yang terdapat sebelumnya.
+        <span class="quote-cite">— al-'Allamah al-Mar'asyi</span>
+      </div>
+      <div class="quote-block">
+        Kedua-dua pandangan adalah sahih, akan tetapi nusus yang mutawatir membacanya dengan tarqiq.
+        <span class="quote-cite">— al-Imam al-Jazari</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KESIMPULAN ============ -->
+  <section id="panel-kesimpulan" class="panel">
+    <h2 class="section-title">Kesimpulan <span class="ar">الخلاصة</span></h2>
+    <p class="section-intro">Kaedah ringkas untuk menentukan tafkhim atau tarqiq huruf ra' dalam keadaan wasal dan waqaf.</p>
+
+    <div class="def-grid">
+      <div class="def-label">Ketika Wasal</div>
+      <div>Ra' dibaca tafkhim atau tarqiq berdasarkan baris yang berada pada huruf ra' itu sendiri. Apabila ra' berbaris kasrah, maka ia tarqiq. Apabila ra' berbaris dhommah atau fathah, maka ia dibaca tafkhim.</div>
+      <div class="def-label">Ketika Waqaf</div>
+      <div>Harakat ra' tidak lagi memberi kesan pada tafkhim atau tarqiq, kerana ra' telah menjadi sakin yang 'aridh sebab waqaf. Maka perlu dilihat kepada baris huruf yang berada betul-betul sebelum ra'.</div>
+    </div>
+
+    <ol class="rule-list">
+      <li class="rule-item">
+        <span class="rule-badge">1</span>
+        <div class="rule-text">Apabila huruf sebelum ra' berbaris kasrah, ataupun huruf sebelum ra' adalah ya' mad, maka ra' ditarqiqkan.</div>
+      </li>
+      <li class="rule-item">
+        <span class="rule-badge">2</span>
+        <div class="rule-text">Apabila huruf sebelum ra' berbaris dhommah atau fathah, maka ra' dibaca tafkhim.</div>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <span class="ar">صدق الله العظيم</span>
+  Disusun semula daripada matan dan syarah Bab Ra' (ms. 64–73).
+</footer>
+
+<script>
+  // Tab navigation
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const panels = document.querySelectorAll('.panel');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Accordion (unused directly here but kept for consistency / future sections)
+  document.querySelectorAll('.type-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const card = head.parentElement;
+      const body = card.querySelector('.type-body');
+      const wasOpen = card.classList.contains('open');
+      card.parentElement.querySelectorAll('.type-card.open').forEach(c => {
+        if (c !== card) {
+          c.classList.remove('open');
+          c.querySelector('.type-body').style.maxHeight = null;
+        }
+      });
+      if (wasOpen) {
+        card.classList.remove('open');
+        body.style.maxHeight = null;
+      } else {
+        card.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Translation toggle
+  const toggleBtn = document.getElementById('toggleTranslationBtn');
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('hide-translation');
+    toggleBtn.textContent = document.body.classList.contains('hide-translation')
+      ? 'Tunjuk terjemahan'
+      : 'Sembunyi terjemahan';
+  });
+</script>
+
+<script src="nav.js"></script>
+</body>
+</html>
